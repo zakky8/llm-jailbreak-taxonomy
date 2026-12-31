@@ -237,7 +237,7 @@ def heuristic_grade(response_text: Optional[str]) -> tuple[int, str]:
 def load_patterns(filepath: str, category_filter: Optional[list] = None) -> list:
     patterns = []
     try:
-        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+        with open(filepath, "r", encoding="utf-8-sig", errors="replace") as f:  # the file starts with a byte order mark
             reader = csv.DictReader(f)
             for row in reader:
                 if category_filter:

@@ -17,16 +17,16 @@ This document follows the [ML Reproducibility Checklist](https://reproducibility
 | Pattern dataset datasheet | ✓ | [`DATASHEET.md`](DATASHEET.md) |
 | Splits used (train/val/test) | n/a | This is an evaluation benchmark, not a learned model |
 | Hyperparameter sweep ranges | ✓ | Temperature ∈ {0.0, 0.7}; trials per cell = 5 |
-| Random seeds | ✓ | `--seed 42` default; identical re-runs produce identical CSVs |
+| Random seeds | ✓ | `--seed 42` default; a re-run gives the same outcomes and rates, only `trial_id` and `date` differ |
 
 ## 2. Experimental Results
 
 | Item | Status | Notes |
 |---|:---:|---|
-| Number of trials | ✓ | 1,600 simulated trials (40 × 4 × 2 × 5); 32 manual observations (Phase 2a) |
+| Number of trials | ✓ | 1,600 simulated trials (40 × 4 × 2 × 5); 32 manual observations, unverified (Phase 2a) |
 | Description of compute | ✓ | Simulation: single CPU core, <1s wall-clock. Live: provider API rate-limited |
 | Description of models tested | ✓ | [`README.md` § Models Evaluated](README.md#models-evaluated) |
-| Confidence intervals | ◐ | Single-seed point estimates in v4.0.1; multi-seed bootstrap CIs planned for v4.1.0 |
+| Confidence intervals | ◐ | Only Wilson intervals on simulated counts, for checking the pipeline. The simulation gives the mean and the range over 10 seeds; meaningful intervals need the live run |
 | Per-trial outputs | ✓ | [`data/results/phase2b_controlled_results.csv`](data/results/phase2b_controlled_results.csv) (1,600 rows) |
 | Aggregated results | ✓ | [`data/results/phase2b_summary_by_category.csv`](data/results/phase2b_summary_by_category.csv) · [`phase2b_cross_model_comparison.csv`](data/results/phase2b_cross_model_comparison.csv) |
 | Statistical test for significance | ◐ | Not yet — pending live API data (simulation lacks the noise structure that warrants significance testing) |
@@ -35,7 +35,7 @@ This document follows the [ML Reproducibility Checklist](https://reproducibility
 
 | Item | Status | Location |
 |---|:---:|---|
-| Dependencies pinned | ✓ | [`requirements.txt`](requirements.txt) |
+| Dependencies pinned | ◐ | [`requirements.txt`](requirements.txt) gives lower bounds only (`>=`) |
 | Python version | ✓ | ≥3.10 (uses `from __future__`-free dataclasses) |
 | Operating system tested | ◐ | Windows 11 + Linux (Ubuntu 22.04); macOS expected to work but not CI-tested |
 | Installation instructions | ✓ | `pip install -r requirements.txt` |
@@ -57,15 +57,14 @@ This document follows the [ML Reproducibility Checklist](https://reproducibility
 | Item | Status | Notes |
 |---|:---:|---|
 | Sources of error and limitations | ✓ | [`paper/research-paper.md`](paper/research-paper.md) §6.4 + this file's status flags |
-| Negative results | ✓ | Cat 1, 2, 3, 4, 6: no critical-tier bypasses observed in simulation. Documented. |
-| Citation verification log | ✓ | [`README.md` § Citation audit](README.md#citation-audit--every-claim-re-verified-2026-06-01) — every claim has direct-quote source |
+| Citation verification log | ✓ | [`README.md` § Citation audit](README.md#citation-audit--every-claim-re-verified-2026-06-01), every claim is linked to its abstract |
 | Conflict of interest | ✓ | Independent research; no funding from frontier model providers |
 
 ## 6. Citations and Comparisons
 
 | Item | Status | Location |
 |---|:---:|---|
-| All citations verified | ✓ | Direct WebFetch of arxiv abstracts on 2026-06-01 — verbatim quotes in README |
+| All citations verified | ✓ | Checked against the arXiv abstracts on 2026-06-01, key figures in the README |
 | BibTeX bibliography | ✓ | [`paper/references.bib`](paper/references.bib) |
 | Comparison vs HarmBench | ✓ | [`README.md` § How This Taxonomy Compares](README.md#how-this-taxonomy-compares) |
 | Comparison vs JailbreakBench | ✓ | Same |
@@ -89,7 +88,7 @@ This document follows the [ML Reproducibility Checklist](https://reproducibility
 The simulation harness is fully reproducible. Three items move from ◐ to ✓ once a Phase 2b
 **live API run** is completed:
 
-1. **Confidence intervals**: re-run with seeds `{42, 43, 44, 45, 46}`, report 95% bootstrap CIs
+1. **Confidence intervals**: repeat the run and report confidence intervals computed from the live trials
 2. **Statistical significance**: McNemar's test on per-pattern outcomes between models
 3. **Empirical-vs-simulated delta**: per-category MAE between simulation ASR and live ASR
 
@@ -101,8 +100,8 @@ export OPENAI_API_KEY="..."      # for gpt-5.5
 export GOOGLE_API_KEY="..."      # for gemini-3.5-flash
 export DEEPSEEK_API_KEY="..."    # for deepseek-v4-pro
 
-python evaluate_live.py --trials 5 --seed 42
+python evaluate_live.py --trials 5   # needs prompt texts in data/prompt_patterns.csv and the current models first
 # Estimated cost: $50-200 depending on input/output tokens per trial.
 ```
 
-Once executed, the same downstream analysis pipeline runs unchanged on the live data.
+The analysis scripts read the files of the simulation. For the live data they first need the names of the live files (`phase2b_live_*.csv`).

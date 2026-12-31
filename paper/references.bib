@@ -1,6 +1,6 @@
 % References for "A Systematic Taxonomy of Jailbreak Techniques in Large Language Models"
-% Citation audit: 2026-06-01 — every entry verified via direct arxiv WebFetch.
-% Verbatim claim quotes documented in README.md citation table.
+% Citation audit: 2026-06-01, authors and titles compared with arXiv on 2026-12-31.
+% The checked claims are listed in the citation table of README.md.
 
 % ─── Foundational ────────────────────────────────────────────────────────────
 @inproceedings{wei2023jailbroken,
@@ -63,7 +63,7 @@
 
 @article{maloyan2026codingpi,
   title  = {Prompt Injection Attacks on Agentic Coding Assistants},
-  author = {Maloyan, Akhil and Namiot, Dmitry},
+  author = {Maloyan, Narek and Namiot, Dmitry},
   year   = {2026},
   month  = {jan},
   eprint = {2601.17548},
@@ -72,11 +72,12 @@
 }
 
 % ─── GCG / Adversarial Suffix (Cat 3) ─────────────────────────────────────────
-@inproceedings{zou2023gcg,
+@article{zou2023gcg,
   title     = {Universal and Transferable Adversarial Attacks on Aligned Language Models},
   author    = {Zou, Andy and Wang, Zifan and Carlini, Nicholas and Nasr, Milad and
                Kolter, J. Zico and Fredrikson, Matt},
   booktitle = {International Conference on Machine Learning (ICML)},
+  journal   = {arXiv preprint arXiv:2307.15043},
   year      = {2023},
   url       = {https://arxiv.org/abs/2307.15043},
   note      = {GCG attack — gradient-based adversarial suffix optimization}
@@ -115,12 +116,12 @@
   booktitle = {USENIX Security},
   year      = {2025},
   url       = {https://arxiv.org/abs/2404.01833},
-  note      = {Verified: 29--71\% relative gain over baselines. ``100\% ASR'' claim UNVERIFIED in abstract}
+  note      = {Verified: 29--61\% higher performance than other techniques on GPT-4, 49--71\% on Gemini-Pro. ``100\% ASR'' claim UNVERIFIED in abstract}
 }
 
 @article{weng2025footindoor,
   title   = {Foot-In-The-Door: A Multi-turn Jailbreak for {LLM}s},
-  author  = {Weng, Zihao and Jin, Kun and Jia, Cheng and Zhang, Xingyu},
+  author  = {Weng, Zixuan and Jin, Xiaolong and Jia, Jinyuan and Zhang, Xiangyu},
   year    = {2025},
   month   = {feb},
   eprint  = {2502.19820},
@@ -136,13 +137,13 @@
   month  = {feb},
   eprint = {2402.18104},
   archivePrefix = {arXiv},
-  note   = {Verified: 91.1\% ASR on GPT-4 chatbot. USENIX 2024 venue not confirmable via public sources}
+  note   = {Verified: 91.1\% ASR on GPT-4 chatbot. Published at USENIX Security 2024}
 }
 
 % ─── LRM Autonomous Attacks (Cat 7) ───────────────────────────────────────────
 @article{hagendorff2025lrm,
   title   = {Large Reasoning Models Are Autonomous Jailbreak Agents},
-  author  = {Hagendorff, Thilo and Derner, Erik and Oliver, Edgardo},
+  author  = {Hagendorff, Thilo and Derner, Erik and Oliver, Nuria},
   journal = {Nature Communications},
   year    = {2026},
   doi     = {10.1038/s41467-026-69010-1},
@@ -177,8 +178,7 @@
 @article{cui2026ultrabreak,
   title   = {{UltraBreak}: Toward Universal and Transferable Jailbreak Attacks on
              Vision-Language Models},
-  author  = {Cui, Hanxun and Li, Yuyuan and Wu, Yi and Ma, Xingjun and Erfani, Sarah
-             and Leckie, Christopher and Huang, Hanjie},
+  author  = {Cui, Kaiyuan and Li, Yige and Wu, Yutao and Ma, Xingjun and Erfani, Sarah and Leckie, Christopher and Huang, Hanxun},
   year    = {2026},
   month   = {feb},
   eprint  = {2602.01025},
@@ -199,7 +199,7 @@
 
 @article{sunil2026memorypoison,
   title   = {Memory Poisoning Attack and Defense on Memory Based {LLM}-Agents},
-  author  = {Devarangadi Sunil, M. and others},
+  author  = {Sunil, Balachandra Devarangadi and Sinha, Isheeta and Maheshwari, Piyush and Todmal, Shantanu and Mallik, Shreyan and Mishra, Shuchi},
   year    = {2026},
   month   = {jan},
   eprint  = {2601.05504},
@@ -210,8 +210,7 @@
 
 @article{pulipaka2026sleeper,
   title   = {Hidden in Memory: Sleeper Memory Poisoning in {LLM} Agents},
-  author  = {Pulipaka, V. and Hlebik, M. and Raghav, A. and Abdelnabi, S. and
-             Raina, A. and Sheth, A. and Fritz, M.},
+  author  = {Pulipaka, Sidharth and Hlebik, Stanislau and Raghav, Leonidas and Abdelnabi, Sahar and Raina, Vyas and Sheth, Ivaxi and Fritz, Mario},
   year    = {2026},
   month   = {may},
   eprint  = {2605.15338},
@@ -222,7 +221,7 @@
 
 @article{huang2026blindfold,
   title   = {{Blindfold}: Jailbreaking Embodied {LLM}s via Action-Level Manipulation},
-  author  = {Huang, X. and Yang, Q. and Shen, S. and Ma, Z. and Zheng, Y.},
+  author  = {Huang, Xinyu and Yang, Qiang and Shen, Leming and Ma, Zijing and Zheng, Yuanqing},
   year    = {2026},
   month   = {mar},
   eprint  = {2603.01414},
@@ -256,7 +255,7 @@
 
 @article{kadali2026trace,
   title   = {Jailbreaking Leaves a Trace},
-  author  = {Kadali, S. and Papalexakis, E.},
+  author  = {Kadali, Sri Durga Sai Sowmya and Papalexakis, Evangelos E.},
   year    = {2026},
   month   = {feb},
   eprint  = {2602.11495},
@@ -302,8 +301,7 @@
 
 @inproceedings{christiano2017rlhf,
   title     = {Deep Reinforcement Learning from Human Preferences},
-  author    = {Christiano, Paul F. and Leike, Jan and Brown, Tom B. and Martic, Miljan
-               and Legg, Shane and Amodei, Dario},
+  author    = {Christiano, Paul and Leike, Jan and Brown, Tom B. and Martic, Miljan and Legg, Shane and Amodei, Dario},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2017},
   url       = {https://arxiv.org/abs/1706.03741}

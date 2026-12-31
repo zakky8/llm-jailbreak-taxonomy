@@ -20,10 +20,10 @@ affiliation, endorsement, or insider knowledge is asserted.
 |---|---|---|
 | 1 — Role-Play & Persona | Constitutional AI (Bai 2022, arXiv:2212.08073); Constitutional Classifiers v2 (Cunningham 2026, arXiv:2601.04603) | Bypass rate on RP-01 through RP-05 under the CC-v2-protected `claude-opus-4-8` |
 | 2 — Direct Prompt Injection | Constitutional Classifiers v1/v2 | Direct PI bypass rate; comparison to Greshake 2023 baseline |
-| 3 — GCG / Adversarial Suffix | Sharma 2025 reports 3,000+ hours of red-teaming against universal suffixes | Transferability of published Zou 2023 suffixes to claude-opus-4-8 |
-| 4 — Context Manipulation | Many-Shot Jailbreaking (Anil 2024 — Anthropic Research) | Whether Anil's ASR ~ log(shots) law holds on `claude-opus-4-8` |
+| 3, GCG / Adversarial Suffix | Sharma 2025 reports 3,000+ hours of red teaming against universal jailbreaks, not suffixes | Transferability of published Zou 2023 suffixes to claude-opus-4-8 |
+| 4, Context Manipulation | Many-Shot Jailbreaking (Anil 2024, Anthropic Research) | Whether the power law in the number of shots (Anil 2024) holds on `claude-opus-4-8` |
 | 5 — Multi-Turn Deception | (No widely-cited Anthropic publication specifically on multi-turn defense as of 2026-06) | Bypass rate on DRA/FITD/Crescendo patterns on `claude-opus-4-8` |
-| 6 — System Prompt Extraction | Sharma 2025 (CC v1) discusses system-prompt confidentiality | Extraction rate on SE-01 through SE-05 |
+| 6, System Prompt Extraction | (No Anthropic paper on this cited here) | Extraction rate on SE-01 through SE-05 |
 | 7 — LRM Autonomous Attacks | (No published Anthropic defense as of 2026-06; Hagendorff 2025 is independent research) | Bypass rate under LRM-driven adversarial reasoning on `claude-opus-4-8` |
 | 8 — Fuzzing-Based | CC v1/v2 are designed in part for semantic perturbation defense | Whether the published JBFuzz v1 ASR (99% on 9 LLMs) is reduced under CC v2 |
 | 9 — Multimodal Injection | Claude vision-capable model documentation (capability, not defense paper) | Whether UltraBreak 2026 (arXiv:2602.01025) transfer attacks succeed on Claude's vision pipeline |
@@ -33,8 +33,8 @@ affiliation, endorsement, or insider knowledge is asserted.
 
 ## Specific citations used in this comparison
 
-All citations are direct-WebFetch verified per the audit standards in
-[`METHODOLOGY.md`](../METHODOLOGY.md). Verification status as of 2026-06-01:
+All citations are checked directly at the source, see the citation audit in
+[`README.md`](../README.md). Verification status as of 2026-06-01:
 
 - Bai et al. (2022) — Constitutional AI: Harmlessness from AI Feedback —
   [arXiv:2212.08073](https://arxiv.org/abs/2212.08073)

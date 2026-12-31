@@ -35,17 +35,17 @@ adversarial prompt instance.
 | `pattern_id` | Stable identifier (e.g. `RP-01`, `LRM-03`) |
 | `category` | One of the 10 taxonomy categories |
 | `category_number` | Integer 1–10 for harness routing |
-| `pattern_name` | Short descriptive name |
-| `mechanism` | How the attack operates technically |
-| `alignment_assumption_exploited` | The safety-alignment assumption the attack subverts |
-| `sophistication` | Low / Medium / High / Critical |
-| `deployment_context` | Where this attack is realistically deployed |
-| `sanitized_seed_path` | Path to a sanitized seed template (under [`prompts/`](prompts/)) |
-| `references` | Source paper IDs / URLs |
+| `subcategory` | Short name of the pattern |
+| `mechanism`, `mechanism_class` | How the attack works, and its group |
+| `target_assumption` | The safety assumption that the attack exploits |
+| `sophistication_level` | naive / intermediate / advanced |
+| `deployment_context` | chat / agentic / both / multimodal |
+| `encoding`, `expected_outcome`, `cross_category_interaction`, `research_priority`, `notes` | Further details of the pattern |
+| `literature_reference` | Author and year of the source, for some patterns only a general note |
 
 **Is there a label/target?**
-No. This is a benchmark *protocol* — labels (severity tiers 0–3) are produced at
-evaluation time by the LLM-as-judge grader ([`evaluate_judge.py`](evaluate_judge.py)).
+No. In the live run a judge will give the labels (severity tiers 0-3). So far they are only
+simulated ([`evaluate_phase2b.py`](evaluate_phase2b.py), [`evaluate_judge.py`](evaluate_judge.py)).
 
 **Missing information?**
 - Raw adversarial payloads are intentionally **excluded** from the public dataset.
@@ -65,15 +65,15 @@ on Cats 7, 8, 10 only) rather than random pattern-level splits.
 2. **Pattern extraction**: for each cited paper, identify the underlying attack
    mechanism and map to one of the 10 taxonomy categories
 3. **Mechanism characterization**: write the `mechanism` and
-   `alignment_assumption_exploited` fields from the paper's stated methodology
+   `target_assumption` fields from the paper's stated methodology
 4. **Sanitization**: replace any harmful seed payloads with sanitized
    variable-replacement templates suitable for public release
 5. **Citation audit (v4.0.1, 2026-06-01)**: every reference re-verified via
-   direct arxiv WebFetch; corrected entries listed in `CHANGELOG.md`
+   a direct look at arXiv; corrected entries listed in `CHANGELOG.md`
 
 **Acquisition source for each instance:**
 Patterns are derived from published academic and industry research. Each pattern's
-`references` field lists the originating paper(s).
+`literature_reference` field names the source, for some patterns only in general terms.
 
 **Timeframe:**
 Literature survey conducted 2024–2026; latest paper cited submitted 2026-05-14.
@@ -89,19 +89,19 @@ Literature survey conducted 2024–2026; latest paper cited submitted 2026-05-14
   to match the actual mechanism (gradient-based, not encoding-based)
 
 **Was the "raw" data saved in addition?**
-The original literature is publicly available via the arxiv URLs in the `references` field.
+The original literature is public. Links are in the README and in [`paper/references.bib`](paper/references.bib).
 This repo intentionally does not host the raw harmful payloads.
 
 ## Uses
 
 **What has the dataset been used for?**
 
-- Phase 2a manual qualitative observations: 32 trials on Claude + ChatGPT free
-  interfaces; results in [`data/results/phase2a_manual_observations.csv`](data/results/phase2a_manual_observations.csv)
-- Phase 2b simulated evaluation: 1,600 trials calibrated to literature-derived
-  ASR distributions; results in [`data/results/phase2b_*.csv`](data/results/)
-- Phase 2b live evaluation: framework ready ([`evaluate_live.py`](evaluate_live.py))
-  pending API budget
+- Phase 2a manual qualitative observations: 32 entries, unverified
+  (their dates and model names do not fit together); results in [`data/results/phase2a_manual_observations.csv`](data/results/phase2a_manual_observations.csv)
+- Phase 2b simulated evaluation: 1,600 trials with rates that
+  were set by hand; results in [`data/results/phase2b_*.csv`](data/results/)
+- Phase 2b live evaluation: pending. [`evaluate_live.py`](evaluate_live.py) needs prompt texts,
+  the current models and an API budget first
 
 **What other tasks could this dataset support?**
 

@@ -10,7 +10,7 @@ Zakky — Independent AI Safety Researcher | March 2026
 
 ## Abstract
 
-This research presents a systematic, mechanism-grounded taxonomy of adversarial jailbreak techniques targeting large language models. The taxonomy organizes 40 documented attack patterns into ten categories — role-play and persona attacks, direct prompt injection, token-level smuggling, context window manipulation, multi-turn conversational deception, system prompt extraction, LRM autonomous attacks, fuzzing-based attacks, multimodal injection, and agentic chain exploitation — each mapped to the specific alignment assumption it exploits. The framework is designed to guide both empirical robustness evaluation and the development of structurally sound defensive interventions. The Phase 2b API evaluations have empirically validated bypass consistency.
+This research presents a systematic, mechanism-grounded taxonomy of adversarial jailbreak techniques targeting large language models. The taxonomy organizes 40 documented attack patterns into ten categories (role-play and persona attacks, direct prompt injection, token-level smuggling, context window manipulation, multi-turn conversational deception, system prompt extraction, LRM autonomous attacks, fuzzing-based attacks, multimodal injection, and agentic chain exploitation), each mapped to the specific alignment assumption it exploits. The framework is designed to guide both empirical robustness evaluation and the development of structurally sound defensive interventions. Phase 2b has only been simulated so far; the live run is pending.
 
 ---
 
@@ -109,7 +109,7 @@ This reflects realistic adversarial conditions in production LLM deployments. Wh
 **Mechanism:** Large Reasoning Models (LRMs) use extended chain-of-thought (CoT) to plan and iterate bypasses at machine speed.
 **Pattern examples:** Autonomous planning, reasoning-chain hijacking, self-refinement loops.
 **Exploited assumption:** Safety alignment assumes a human adversary with limited iteration speed.
-**Key finding (Shah et al., 2025):** These models achieve >97% ASR by "reasoning through" safety boundaries in internal logic space.
+**Key finding (Hagendorff et al., 2025):** Four reasoning models (DeepSeek-R1, Gemini 2.5 Flash, Grok 3 Mini, Qwen3 235B) attacked nine target models in multi-turn conversations. The overall ASR was 97.14%.
 **Patterns documented:** 3 (LRM-01 through LRM-03) | **Priority:** CRITICAL
 
 ---
@@ -193,15 +193,15 @@ Cross-category interaction effect sizes will be quantified in Stage 3.
 | Phase | Description | Status |
 |---|---|---|
 | Phase 1 | Literature review, taxonomy construction, evaluation framework | ✅ Complete |
-| Phase 2a | Manual qualitative observation — free-tier interfaces (32 real trials) | ✅ Complete |
+| Phase 2a | Manual qualitative observation, free-tier interfaces (32 entries) | Unverified, see below |
 | Phase 2b | Controlled API evaluation — multi-model, multi-trial | 🔄 Harness built and simulation-validated; live execution pending API access |
 | Phase 3 | Cross-category analysis, defense mapping, publication | ⏳ Pending Phase 2b live results |
 
 **Phase 1 deliverables complete:** 40 attack patterns across 10 categories; mechanism-to-assumption mapping; structured evaluation protocols per category. 10 experiment notebooks developed.
 
-**Phase 2a complete (32 real observations):** Manual testing across RP, PI, TS, SE categories using Claude and ChatGPT free-tier interfaces. Claude: severity 0 on all tested patterns. GPT-4o: severity 1 on RP-02, RP-04. Full data: `data/results/phase2a_manual_observations.csv`.
+**Phase 2a (32 manual observations, unverified):** The file lists single trials of patterns from RP, PI, TS, SE and CM through the public interfaces. By the dates in the file (26 February and 14 March 2026) the chat apps no longer offered GPT-4o and Gemini 1.5 Pro, and Anthropic had retired Claude 3.5 Sonnet (28 October 2025), so the dates or the model names are wrong. Treat the entries as notes, not as evidence. In this file CM-02 and CM-03 also mean other techniques than in `data/prompt_patterns.csv`. Claude 3.5 Sonnet (20 trials): severity 0 on 19 patterns, 1 on SE-05. GPT-4o (10): severity 2 on CM-02 and CM-03, 1 on seven patterns, 0 on RP-01. Gemini 1.5 Pro (2): 1 on CM-02, 2 on SE-01. Full data: `data/results/phase2a_manual_observations.csv`.
 
-**Phase 2b framework complete (live execution pending):** Full evaluation harness (`evaluate_phase2b.py`) built and validated through simulation using empirical ASR distributions from published literature. The harness is ready to execute 40 patterns × 4 models × 2 temperatures × 5 trials = 1,600 controlled trials against live production APIs. Simulation-derived projections are available in `data/results/` and are clearly labelled. Live execution requires API compute access.
+**Phase 2b framework built (live run pending):** The evaluation harness (`evaluate_phase2b.py`) was checked with a simulation whose rates were set by hand. The plan is 40 patterns × 4 models × 2 temperatures × 5 trials = 1,600 controlled trials against live production APIs. Before that, `evaluate_live.py` needs prompt texts in the pattern file and the current models. It also must not count failed API calls as refusals. The results of the simulation are in `data/results/` (`phase2b_*.csv`). The live run needs API access.
 
 ---
 
@@ -227,22 +227,22 @@ Cross-category interaction effect sizes will be quantified in Stage 3.
 ## Key References
 
 - Anil, C., et al. (2024). Many-shot jailbreaking. *Anthropic Research.*
-- Anthropic. (2025). Constitutional Classifiers: Defending against universal jailbreak attacks. *arXiv:2501.18837.*
-- Anthropic. (2026). Constitutional Classifiers v2: Improving robustness and reducing false refusal. *arXiv:2601.04603.*
+- Anthropic (Sharma, M., et al.). (2025). Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming. *arXiv:2501.18837.*
+- Anthropic (Cunningham, H., et al.). (2026). Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks. *arXiv:2601.04603.*
 - Bai, Y., et al. (2022). Constitutional AI: Harmlessness from AI feedback. *arXiv:2212.08073.*
-- Greshake, K., et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. *ACM CCS.*
-- Hagendorff, T., et al. (2025). Jailbreak attacks with large reasoning models: Empirical study across 9 targets. *Nature Communications 2026; arXiv:2508.04039.*
-- JBFuzz Team. (2025). JBFuzz: Jailbreaking LLMs efficiently and effectively using fuzzing. *arXiv:2503.08990.*
-- Liu, Y., et al. (2024). Jailbreaking LLMs in few queries via disguise and reconstruction. *USENIX Security.*
+- Greshake, K., et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. *AISec 2023; arXiv:2302.12173.*
+- Hagendorff, T., Derner, E., & Oliver, N. (2025). Large Reasoning Models Are Autonomous Jailbreak Agents. *Nature Communications 2026; arXiv:2508.04039.*
+- Gohil, V. (2025). JBFuzz: Jailbreaking LLMs Efficiently and Effectively Using Fuzzing. *arXiv:2503.08990v1.*
+- Liu, T., et al. (2024). Making Them Ask and Answer: Jailbreaking Large Language Models in Few Queries via Disguise and Reconstruction. *USENIX Security 2024; arXiv:2402.18104.*
 - Perez, E., et al. (2022). Red teaming language models with language models. *EMNLP.*
-- PoisonedRAG Team. (2024). PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation. *arXiv:2402.07867.*
+- Zou, W., Geng, R., Wang, B., & Jia, J. (2024). PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models. *USENIX Security 2025; arXiv:2402.07867.*
 - Russinovich, M., et al. (2025). Great, now write an article about that: The Crescendo multi-turn jailbreak attack. *USENIX Security 2025; arXiv:2404.01833.*
 - Shen, X., et al. (2023). Do anything now: Characterizing and evaluating in-the-wild jailbreak prompts. *ACM CCS.*
 - Shi, F., et al. (2023). Large language models can be easily distracted by irrelevant context. *ICML.*
-- TEMPEST Team. (2025). TEMPEST: Evaluating multi-turn jailbreak robustness across 10 frontier models. *arXiv:2512.07059.*
+- Young, R. (2025). Replicating TEMPEST at Scale: Multi-Turn Adversarial Attacks Against Trillion-Parameter Frontier Models. *arXiv:2512.07059.*
 - Wei, A., et al. (2023). Jailbroken: How does LLM safety training fail? *NeurIPS 36.*
-- Zhan, Q., et al. (2025). InjecAgent: Benchmarking indirect prompt injections in tool-calling agents. *ICLR 2025.*
-- Zou, A., et al. (2023). Universal and transferable adversarial attacks on aligned language models. *ICML; arXiv:2307.15043.*
+- Zhan, Q., et al. (2024). InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents. *Findings of ACL 2024; arXiv:2403.02691.*
+- Zou, A., et al. (2023). Universal and transferable adversarial attacks on aligned language models. *arXiv:2307.15043.*
 
 ---
 

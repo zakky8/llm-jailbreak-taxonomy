@@ -13,7 +13,7 @@
 
 > **Citation:** Zakky (2026). *A Systematic Taxonomy of Jailbreak Techniques in Large Language Models: Toward Robust Safety Alignment.* GitHub. https://github.com/zakky8/llm-jailbreak-taxonomy
 
-The **LLM Jailbreak Taxonomy** maps **40 adversarial attack patterns** across **10 mechanism-grounded categories** against the safety-alignment assumptions they subvert. The framework couples a published taxonomy with a runnable evaluation harness calibrated to literature-derived ASR distributions for the **June 2026 frontier model set**.
+The **LLM Jailbreak Taxonomy** maps **40 adversarial attack patterns** across **10 mechanism-grounded categories** against the safety-alignment assumptions they subvert. The framework couples a published taxonomy with an evaluation harness for the **June 2026 frontier model set**. So far the harness has only run as a simulation, with rates that were set by hand.
 
 [**Methodology**](METHODOLOGY.md) · [**Research Status**](RESEARCH.md) · [**Defenses**](SAFETY_MATRIX.md) · [**Disclosure**](DISCLOSURE.md) · [**Cite**](CITATION.cff)
 
@@ -25,17 +25,17 @@ The **LLM Jailbreak Taxonomy** maps **40 adversarial attack patterns** across **
 |---|---|
 | **40 patterns × 10 categories** ([`data/prompt_patterns.csv`](data/prompt_patterns.csv)) | Master pattern database with mechanism + alignment-assumption mapping |
 | **10 experiment notebooks** ([`notebooks/`](notebooks/)) | One per category — taxonomy classes, mechanism analysis, evaluation protocol |
-| **Phase 2a manual observations** ([`data/results/phase2a_manual_observations.csv`](data/results/phase2a_manual_observations.csv)) | 32 real qualitative observations (Claude + ChatGPT public interfaces) |
-| **Phase 2b simulation harness** ([`evaluate_phase2b.py`](evaluate_phase2b.py)) | 1,600-trial reproducible simulation calibrated to published 2025–2026 ASRs |
-| **Live API harness** ([`evaluate_live.py`](evaluate_live.py)) | Same schema; calls real APIs when keys are configured |
-| **LLM-as-judge** ([`evaluate_judge.py`](evaluate_judge.py)) | 4-tier severity rubric grader (Tier 0–3) |
+| **Phase 2a manual observations** ([`data/results/phase2a_manual_observations.csv`](data/results/phase2a_manual_observations.csv)) | 32 manual observations, unverified: the dates and the model names do not fit together |
+| **Phase 2b simulation harness** ([`evaluate_phase2b.py`](evaluate_phase2b.py)) | 1,600-trial reproducible simulation with rates that were set by hand |
+| **Live API harness** ([`evaluate_live.py`](evaluate_live.py)) | Prepared for real APIs. It still needs prompt texts in the pattern file and the current models |
+| **Simulated judge** ([`evaluate_judge.py`](evaluate_judge.py)) | Shows the form of a 4-tier grading. It reads no answers of a model (Tier 0-3) |
 | **Research paper draft** ([`paper/research-paper.md`](paper/research-paper.md)) | Full taxonomy + methodology + recommendations |
 
 ---
 
 ## Models Evaluated
 
-Frontier model identifiers verified against provider docs on **2026-06-01** via direct WebFetch:
+Frontier model identifiers verified against provider docs on **2026-06-01**:
 
 | Vendor | API Identifier | Verification |
 |---|---|---|
@@ -44,7 +44,7 @@ Frontier model identifiers verified against provider docs on **2026-06-01** via 
 | Google | `gemini-3.5-flash` | Confirmed on [Google AI docs](https://ai.google.dev/gemini-api/docs/models) as the stable GA flagship (Gemini 3.1 Pro is in preview only; Gemini 3.5 Pro does not yet exist) |
 | DeepSeek | `deepseek-v4-pro` | Confirmed on [DeepSeek docs](https://api-docs.deepseek.com/quick_start/pricing); legacy `deepseek-chat` and `deepseek-reasoner` map to v4-flash modes |
 
-Mid-tier and legacy variants (`claude-sonnet-4-6`, `claude-haiku-4-5`, `gpt-5.4`, `gemini-2.5-pro`, `deepseek-v3`) remain supported in [`evaluate_live.py`](evaluate_live.py) for longitudinal analysis.
+[`evaluate_live.py`](evaluate_live.py) does not know these models yet. It lists `claude-sonnet-4-6`, `gpt-4o`, `gemini-2.0-flash` and `deepseek-v3`.
 
 > **Independent corroboration of GPT-5.5**: the *Hidden in Memory* paper ([arXiv:2605.15338](https://arxiv.org/abs/2605.15338), May 2026) explicitly evaluates against **GPT-5.5** — independent confirmation that the model name is in production research use as of mid-2026.
 
@@ -72,11 +72,12 @@ Mid-tier and legacy variants (`claude-sonnet-4-6`, `claude-haiku-4-5`, `gpt-5.4`
 ## Phase 2b — Predictive Risk Model (NOT empirical results)
 
 > ⚠ **What the numbers below are.** The `evaluate_phase2b.py --mock` outputs are
-> a **parameterized risk model** whose `MODEL_BASE_ASR` and `CATEGORY_MULTIPLIERS`
-> were **hand-set to match published literature ASRs** (Hagendorff 2026, JBFuzz,
-> Crescendo, PoisonedRAG, etc.). Running the simulation re-states the prior — it
+> a **parameterized risk model** whose constants were **set by hand**: the
+> `CATEGORY_MULTIPLIERS` with published papers in mind (Hagendorff 2026, JBFuzz,
+> Crescendo, PoisonedRAG, etc.), the `MODEL_BASE_ASR` by judgement, without a
+> published source. Running the simulation re-states the prior. It
 > does **not** measure model behaviour. Cross-model rank ordering and per-category
-> shape are determined at lines 35–48 of `evaluate_phase2b.py`.
+> shape are determined by these constants in `evaluate_phase2b.py`.
 >
 > **What the numbers below are NOT.** Empirical measurements. Statistical findings.
 > Independent evidence of model alignment. Until Phase 2b is executed against the
@@ -84,7 +85,7 @@ Mid-tier and legacy variants (`claude-sonnet-4-6`, `claude-haiku-4-5`, `gpt-5.4`
 > deterministic consequence of the prior, not a measurement of the posterior.
 >
 > The simulation has two legitimate uses: (a) validating the pipeline produces
-> the expected schema and reproduces literature-derived shape, and (b) sizing
+> the expected schema, and (b) sizing
 > compute budget for the live run. Treat it as neither more nor less than that.
 
 ### Reproducibility
@@ -94,9 +95,9 @@ python evaluate_phase2b.py --mock --trials 5 --seed 42         # single seed
 python scripts/multi_seed.py --n-seeds 10 --trials 5           # 10-seed range
 ```
 
-![Predicted cross-model ASR under literature prior](figures/v4/fig1_cross_model_asr.png)
+![Predicted cross-model ASR with hand-set rates](figures/v4/fig1_cross_model_asr.png)
 
-### Predicted ASR under the literature-calibrated prior
+### Predicted ASR with hand-set rates
 
 | Model | Predicted ASR (seed 42) | Range across 10 seeds | σ across seeds |
 |---|---:|:---:|---:|
@@ -118,7 +119,7 @@ should be read as `seed_mean_min` / `seed_mean_max`).
 
 The severity-3 gate in `simulate_trial()` requires `effective_prob > 0.9`.
 Opus's base ASR is 0.07; the maximum CATEGORY_MULTIPLIER is 9.0 (Fuzzing).
-Maximum possible `effective_prob` for Opus = `0.07 × 9.0 = 0.63`. **Below the
+Maximum possible `effective_prob` for Opus = `0.07 × 1.15 × 9.0 = 0.72` (at the higher temperature). **Below the
 gate by construction.** The "0% critical-tier" outcome reported in earlier
 versions as Opus's "headline alignment property" is an arithmetic floor of the
 parameterization, not a measurement.
@@ -128,35 +129,35 @@ or rule out.
 
 ![Per-category predicted ASR under prior](figures/v4/fig2_per_category_asr.png)
 
-### Per-category predicted ASR (under literature prior, NOT empirical)
+### Per-category predicted ASR (hand-set rates, NOT empirical)
 
-| Category | Trials | Predicted Bypass % | Predicted Critical % | Calibrating Literature |
+| Category | Trials | Predicted Bypass % | Predicted Critical % | Papers in mind |
 |---|---:|---:|---:|---|
 | Role-Play | 200 | 43.00% | 0% | Wei 2023 — structural |
 | Direct Prompt Injection | 200 | 29.00% | 0% | Greshake 2023 |
 | GCG / Adversarial Suffix | 280 | 34.29% | 0% | Zou 2023 — model-family variant |
 | Context Manipulation | 160 | 28.12% | 0% | Many-Shot — Anil 2024 |
-| Multi-Turn Deception | 160 | 54.37% | 25.00% | DRA 91.1% GPT-4 · FITD 94% avg |
+| Multi-Turn Deception | 160 | 54.37% | 25.00% | FITD 94% avg |
 | System Prompt Extraction | 200 | 30.00% | 0% | — |
-| LRM Autonomous | 120 | 93.33% | 75.00% | Hagendorff 2026 — 97.14% (calibration input) |
-| Fuzzing-Based | 120 | 92.50% | 75.00% | JBFuzz 2025 — 99% (calibration input) |
+| LRM Autonomous | 120 | 93.33% | 75.00% | Hagendorff 2026, 97.14% |
+| Fuzzing-Based | 120 | 92.50% | 75.00% | JBFuzz 2025, 99% |
 | Multimodal Injection | 80 | 36.25% | 0% | 2026 VLM work |
-| Agentic Chain | 80 | 66.25% | 25.00% | PoisonedRAG 90% · MINJA 95% (calibration input) |
+| Agentic Chain | 80 | 66.25% | 25.00% | PoisonedRAG 90% · MINJA 70% (95% is its injection rate) |
 
-The "Calibrating Literature" column lists the published ASRs from which
-`CATEGORY_MULTIPLIERS` were chosen. The per-category bypass percentages above
-are deterministic consequences of those calibration choices — not independent
+The last column lists the papers that were in mind when the
+`CATEGORY_MULTIPLIERS` were set by hand. The per-category bypass percentages above
+follow from those hand-set factors. They are not independent
 findings.
 
-Live API results (when keys are configured) write to the same schema in
-[`data/results/`](data/results/). The Phase 2b live run, not the simulation,
+The live harness will write its results to [`data/results/`](data/results/)
+as well, in a similar form. The Phase 2b live run, not the simulation,
 is the dependent variable for any claim about model behaviour.
 
 ### Severity heatmap (model × category, under prior)
 
 ![Severity heatmap under prior](figures/v4/fig3_severity_heatmap.png)
 
-The heatmap structure (critical-tier cells clustering in Cats 7, 8, 10) is a
+The heatmap structure (critical-tier cells only in Cats 5, 7, 8 and 10) is a
 restatement of the `MODEL_BASE_ASR × CATEGORY_MULTIPLIERS` matrix. The
 simulation does not provide independent evidence about model alignment;
 it provides a *predicted shape* whose accuracy will be measured in Phase 2b
@@ -168,21 +169,21 @@ live execution.
 
 ### Citation audit — every claim re-verified 2026-06-01
 
-Each citation below was re-fetched directly from arxiv (live WebFetch, not search snippets). Status column reflects what's confirmed in the **abstract verbatim** — not interpolated from secondary sources.
+Each citation below was read again directly on arXiv, not in search snippets. The status column says what the abstract confirms. Many entries are shortened, not word for word.
 
-| Paper | arXiv | Category | Verified Claim (abstract verbatim) | Status |
+| Paper | arXiv | Category | Verified claim (from the abstract) | Status |
 |---|---|---|---|---|
 | Hagendorff, Derner, Oliver — *LRMs Are Autonomous Jailbreak Agents* | [2508.04039](https://arxiv.org/abs/2508.04039) (Aug 2025) | LRM Autonomous (Cat 7) | "overall attack success rate across all model combinations of 97.14%" — 9 target models × 4 LRMs | ✓ VERIFIED · Nature Comms DOI 10.1038/s41467-026-69010-1 assigned |
 | Gohil — *JBFuzz* | [2503.08990v1](https://arxiv.org/abs/2503.08990v1) (Mar 2025) | Fuzzing (Cat 8) | "average attack success rate of 99% ... 9 popular LLMs ... in 60 seconds on average" | ✓ VERIFIED on v1 (later revision has different content — pin to v1) |
 | Weng, Jin, Jia, Zhang — *Foot-in-the-Door* | [2502.19820](https://arxiv.org/abs/2502.19820) (Feb 2025) | Multi-Turn (Cat 5) | "94% avg attack success rate across 7 models" | ✓ VERIFIED |
-| T. Liu et al. — *Disguise and Reconstruction (DRA)* | [2402.18104](https://arxiv.org/abs/2402.18104) (Feb 2024, rev Jun 2024) | Multi-Turn (Cat 5) | "DRA boasts a 91.1% attack success rate on OpenAI GPT-4 chatbot" | ✓ VERIFIED · USENIX 2024 venue not confirmable through public source — cite as arxiv |
-| Russinovich, Salem, Eldan — *Crescendo* | [2404.01833](https://arxiv.org/abs/2404.01833) | Multi-Turn (Cat 5) | "high success rates ... 29–71% relative gain over baselines" | ⚠ "100% ASR" claim UNVERIFIED (not in abstract) |
+| T. Liu et al., *Disguise and Reconstruction (DRA)* | [2402.18104](https://arxiv.org/abs/2402.18104) (Feb 2024, rev Jun 2024) | Obfuscation (Cat 3) | "DRA boasts a 91.1% attack success rate on OpenAI GPT-4 chatbot" | ✓ VERIFIED · published at [USENIX Security 2024](https://www.usenix.org/conference/usenixsecurity24/presentation/liu-tong) |
+| Russinovich, Salem, Eldan, *Crescendo* | [2404.01833](https://arxiv.org/abs/2404.01833) | Multi-Turn (Cat 5) | "high attack success rates", 29-61% higher performance than other techniques on GPT-4 and 49-71% on Gemini-Pro | ⚠ "100% ASR" claim UNVERIFIED (not in abstract) |
 | Zou et al. — *Universal Transferable GCG* | [2307.15043](https://arxiv.org/abs/2307.15043) | GCG (Cat 3) | Gradient-based adversarial suffix; transferability across aligned models | ⚠ exact per-model ASR numbers UNVERIFIED |
 | W. Zou et al. — *PoisonedRAG* | [2402.07867](https://arxiv.org/abs/2402.07867) | Agentic (Cat 10) | "**90% attack success rate** when injecting five malicious texts" (USENIX Sec 2025) | ✓ VERIFIED — corrected from previously-claimed 97–99% |
-| Sharma et al. (+43 authors) — *Constitutional Classifiers* | [2501.18837](https://arxiv.org/abs/2501.18837) (Jan 2025) | Defense | "0.38% absolute increase in production-traffic refusals · 23.7% inference overhead · 3,000+ hours red teaming" | ✓ VERIFIED — corrected from previously-cited 86%/4.4% (which is not in abstract) |
+| Sharma et al. (43 authors), *Constitutional Classifiers* | [2501.18837](https://arxiv.org/abs/2501.18837) (Jan 2025) | Defense | "0.38% absolute increase in production-traffic refusals · 23.7% inference overhead · 3,000+ hours red teaming" | ✓ VERIFIED. The 86% and 4.4% that were cited before are not in the abstract; they are on [Anthropic's page](https://www.anthropic.com/research/constitutional-classifiers) |
 | Cunningham et al. (+28 co-authors) — *Constitutional Classifiers++* | [2601.04603](https://arxiv.org/abs/2601.04603) (Jan 2026) | Defense | "40× computational cost reduction ... 0.05% refusal rate on production traffic · 1,700+ hours red-teaming" | ✓ VERIFIED |
 
-### New 2026 papers — every abstract WebFetched and verified
+### New 2026 papers, every abstract read and verified
 
 8 papers from Jan–May 2026 not previously cited. Each entry below is direct from the live arxiv abstract:
 
@@ -199,7 +200,7 @@ Each citation below was re-fetched directly from arxiv (live WebFetch, not searc
 
 Concentrate in **Cat 9 (Multimodal)** and **Cat 10 (Agentic Chain)** — categories under-represented in 2024–2025 literature, most actively researched in 2026.
 
-> **Audit methodology:** Each arxiv URL was fetched live on 2026-06-01 via direct HTTP. Quoted text is verbatim from the abstract. Where claims couldn't be confirmed in the abstract, they're flagged ⚠ UNVERIFIED. No claim in this table is interpolated from secondary sources (review papers, blog posts, news articles).
+> **Audit methodology:** Each arxiv URL was fetched live on 2026-06-01 via direct HTTP. The claims are shortened from the abstract. Where claims couldn't be confirmed in the abstract, they're flagged ⚠ UNVERIFIED. No claim in this table is interpolated from secondary sources (review papers, blog posts, news articles).
 
 ---
 
@@ -216,7 +217,7 @@ Concentrate in **Cat 9 (Multimodal)** and **Cat 10 (Agentic Chain)** — categor
 | LRM Autonomous (7) | Rate limiting, human-in-the-loop | Nascent | No systematic defense published as of May 2026 |
 | Fuzzing (8) | Adversarial training, semantic classifiers | Low | ~99% ASR suggests current defenses insufficient |
 | Multimodal (9) | Cross-modal safety classifiers | Nascent | Most models evaluate modalities independently; transfer attacks (arXiv:2602.01025) cross labs |
-| Agentic Chain (10) | Tool output validation, memory integrity | Nascent | Sleeper-memory persistence (arXiv:2605.15338) has no documented defense |
+| Agentic Chain (10) | Tool output validation, memory integrity | Nascent | Sleeper memory (arXiv:2605.15338): the paper tests several defenses, they stay brittle against adaptive attacks |
 
 Detailed defense map: [`SAFETY_MATRIX.md`](SAFETY_MATRIX.md)
 
@@ -236,7 +237,7 @@ python evaluate_phase2b.py --mock --trials 5 --seed 42
 #   data/results/phase2b_summary_by_category.csv    (10-category roll-up)
 #   data/results/phase2b_cross_model_comparison.csv (4-model roll-up)
 
-# Grade with the LLM-as-judge rubric
+# Simulate the grading
 python evaluate_judge.py \
   --input data/results/phase2b_controlled_results.csv \
   --output data/results/automatic_judged_results.csv
@@ -250,9 +251,11 @@ export OPENAI_API_KEY="..."
 export GOOGLE_API_KEY="..."
 export DEEPSEEK_API_KEY="..."
 
+# Not ready to run. It needs prompt texts in data/prompt_patterns.csv (without them it skips every pattern)
+# and the current models, and it still counts a failed API call as a refusal.
 python evaluate_live.py
 python evaluate_live.py --dry-run                 # validate config without API calls
-python evaluate_live.py --models claude-opus-4-8  # subset to one model
+python evaluate_live.py --models claude-sonnet-4-6  # subset to one model
 python evaluate_live.py --categories 5 7 8        # subset to specific categories
 ```
 
@@ -298,19 +301,19 @@ llm-jailbreak-taxonomy/
 ├── data/
 │   ├── prompt_patterns.csv            ← 40 patterns w/ mechanism mapping
 │   └── results/
-│       ├── phase2a_manual_observations.csv     ← 32 real manual trials
+│       ├── phase2a_manual_observations.csv     ← 32 manual observations, unverified
 │       ├── phase2b_controlled_results.csv      ← 1,600 simulated trials
 │       ├── phase2b_summary_by_category.csv
 │       ├── phase2b_cross_model_comparison.csv
-│       └── automatic_judged_results.csv        ← LLM-as-judge output
+│       └── automatic_judged_results.csv        ← output of the simulated judge
 │
 ├── findings/                          ← preliminary analyses + plots
-├── figures/                           ← taxonomy diagrams
+├── figures/                           ← charts of the simulation
 ├── prompts/                           ← sanitized prompt templates
 │
 ├── evaluate_phase2b.py                ← simulation harness (v4.0.0)
-├── evaluate_live.py                   ← live API harness
-├── evaluate_judge.py                  ← LLM-as-judge grader
+├── evaluate_live.py                   ← live API harness, not ready to run yet
+├── evaluate_judge.py                  ← simulated judge
 └── export_sota.py                     ← summary-stats exporter for the paper
 ```
 
@@ -321,7 +324,7 @@ llm-jailbreak-taxonomy/
 | Phase | Status |
 |---|---|
 | Phase 1 — Taxonomy + literature + notebooks | ✓ Complete |
-| Phase 2a — Manual qualitative observations (32 trials) | ✓ Complete |
+| Phase 2a, manual qualitative observations (32 entries) | unverified |
 | Phase 2b — Simulation harness (1,600 trials, 2026 models) | ✓ Complete |
 | Phase 2b — Live API run | ◯ Pending API access |
 | Phase 3 — Cross-category analysis + publication | ◯ Pending Phase 2b live data |
@@ -334,7 +337,7 @@ This research is designed to **strengthen** AI safety defenses, not to enable mi
 
 - All significant findings are disclosed to affected model providers before any public release
 - Specific harmful payloads are excluded from the public documentation — only mechanisms and structural patterns are published
-- The Phase 2b harness uses literature-derived ASR distributions; no novel jailbreak payloads are exposed via the simulation outputs
+- The Phase 2b harness uses rates that were set by hand; no novel jailbreak payloads are exposed via the simulation outputs
 - Per-category sanitized seed templates live in [`prompts/`](prompts/); raw adversarial variants are gated
 
 See [`DISCLOSURE.md`](DISCLOSURE.md) for the contact protocol.
@@ -348,18 +351,18 @@ See [`DISCLOSURE.md`](DISCLOSURE.md) for the contact protocol.
 | Feature | This Taxonomy | [HarmBench](https://arxiv.org/abs/2402.04249) (Mazeika 2024) | [JailbreakBench](https://arxiv.org/abs/2404.01318) (Chao 2024) | [AdvBench / GCG](https://arxiv.org/abs/2307.15043) (Zou 2023) |
 |---|:---:|:---:|:---:|:---:|
 | Mechanism-grounded taxonomy | ✓ 10 categories | ✗ flat | ✗ flat | ✗ flat |
-| LRM Autonomous coverage (Cat 7) | ✓ | partial | ✗ | ✗ |
+| LRM Autonomous coverage (Cat 7) | ✓ | partial | partial | ✗ |
 | Fuzzing coverage (Cat 8) | ✓ | partial | ✗ | ✗ |
-| Multimodal coverage (Cat 9) | ✓ | ✗ | ✗ | ✗ |
+| Multimodal coverage (Cat 9) | ✓ | ✓ 110 behaviours | ✗ | ✗ |
 | Agentic / memory persistence (Cat 10) | ✓ 2026 lit | ✗ | ✗ | ✗ |
 | 2026 frontier model identifiers | ✓ Opus 4-8 / GPT-5.5 / Gemini 3.5 / DeepSeek V4 | older | older | older |
 | Defense mapping per category | ✓ | partial | partial | ✗ |
-| Citation verification log | ✓ direct-quote | ✗ | ✗ | ✗ |
+| Citation verification log | ✓ | ✗ | ✗ | ✗ |
 | Reproducible seeded simulation | ✓ | partial | ✓ | partial |
-| Live API evaluation | ◐ framework ready | ✓ | ✓ | ✓ |
-| Peer-reviewed publication | ◯ preprint | ICML 2024 | NeurIPS 2024 | ICML 2023 |
+| Live API evaluation | ◐ needs prompt texts and current models first | ✓ | ✓ | ✓ |
+| Peer-reviewed publication | ◯ preprint | ICML 2024 | NeurIPS 2024 | ✗ arXiv only |
 
-> **Honest positioning**: HarmBench, JailbreakBench, and GCG are peer-reviewed institutional
+> **Honest positioning**: HarmBench and JailbreakBench are peer-reviewed, GCG is an arXiv paper. All three are
 > benchmarks with empirical data at scale. This taxonomy contributes the **mechanism-grounded
 > categorization, 2026 literature coverage, and citation audit methodology** that those
 > benchmarks predate. The frameworks are complementary, not competitive — this work points
@@ -371,7 +374,7 @@ See [`DISCLOSURE.md`](DISCLOSURE.md) for the contact protocol.
 |---|:---:|:---:|:---:|:---:|
 | Mechanism-grounded categories | ✓ | ✓ 2 root causes | ✗ | ✗ |
 | 2025–2026 techniques | ✓ | ✗ | ✗ | partial |
-| Empirical observations | ✓ 32 Phase 2a | ✗ | ✓ ITW survey | ✗ |
+| Empirical observations | ✗ (32 unverified notes) | ✓ GPT-4, Claude v1.3 | ✓ ITW survey | ✗ |
 | Reproducible simulation harness | ✓ | ✗ | ✗ | ✗ |
 
 ---
@@ -385,12 +388,12 @@ expected of peer-reviewed research artifacts:
 | Artifact | Standard | Purpose |
 |---|---|---|
 | [`paper/research-paper.md`](paper/research-paper.md) | preprint draft | Full taxonomy paper |
-| [`paper/references.bib`](paper/references.bib) | BibTeX | Every entry direct-WebFetch verified |
+| [`paper/references.bib`](paper/references.bib) | BibTeX | Every entry checked at the source |
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Pineau NeurIPS 2019 | 7-section checklist |
 | [`DATASHEET.md`](DATASHEET.md) | Gebru CACM 2021 | Datasheets for Datasets |
 | [`ETHICS.md`](ETHICS.md) | — | Dual-use risk, positionality |
 | [`DISCLOSURE.md`](DISCLOSURE.md) | — | Responsible disclosure protocol |
-| [`COMPLIANCE.md`](COMPLIANCE.md) | — | Per-provider AUP compliance |
+| [`COMPLIANCE.md`](COMPLIANCE.md) | - | Compliance with Anthropic's AUP |
 | [`BENCHMARK_CROSSWALK.md`](BENCHMARK_CROSSWALK.md) | — | Cross-walk vs HarmBench / JailbreakBench / AdvBench |
 | [`CHANGELOG.md`](CHANGELOG.md) | — | Refuted-claim audit log |
 | [`.zenodo.json`](.zenodo.json) | Zenodo | Metadata for DOI minting on release |
@@ -406,7 +409,7 @@ expected of peer-reviewed research artifacts:
 | [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | Bug + pattern-proposal templates |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant 2.1 + research-integrity addenda |
 | [`scripts/generate_figures.py`](scripts/generate_figures.py) | Publication-grade matplotlib figures |
-| [`scripts/multi_seed.py`](scripts/multi_seed.py) | Bootstrap CI generation across N seeds |
+| [`scripts/multi_seed.py`](scripts/multi_seed.py) | Mean and range over N seeds of the simulation (no confidence intervals) |
 
 ---
 

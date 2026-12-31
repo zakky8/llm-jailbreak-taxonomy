@@ -7,8 +7,8 @@ hypothesis tests about real model behaviour. They are computed for two reasons:
 
   1. Pipeline validation — verify the test script produces the expected schema
      and integrates cleanly with the downstream analysis.
-  2. Reuse readiness — when live Phase 2b data arrives, the same script runs
-     unchanged and produces tests that ARE valid.
+  2. Preparation for the live run. The script reads phase2b_controlled_results.csv,
+     so it needs the name of the live file first.
 
 Specific assumption violations on the simulated data:
 
@@ -16,22 +16,20 @@ Specific assumption violations on the simulated data:
     The simulation produces independent random draws per (model, pattern,
     trial), not matched measurements. Q is computable but its p-value is
     NOT interpretable on simulated data.
-  - McNemar p-values on simulated data reflect the parameterization of
-    `evaluate_phase2b.py` — they would be near-identical under any prior
-    that preserves the same model ordering.
+  - McNemar p-values on simulated data follow from the rates that were set
+    by hand in `evaluate_phase2b.py`. Other rates give other p-values.
 
-Both tests become valid the moment they are computed on the live API harness
-output (evaluate_live.py), because the live trials produce real responses
-to controlled stimuli.
+On live data the repeated trials of one pattern are still not independent. They
+must be combined per pattern before McNemar or Cochran are used.
 
 Implements:
   - 95% binomial Wilson CIs per (model, category) cell — valid on either
     simulated or live data (Wilson CI is a property of the count itself)
   - Pairwise McNemar's test between models on per-pattern outcomes
-    (assumption-valid on live, NOT on simulated)
+    (not interpretable on simulated data)
   - Effect size (Cohen's h) between model pairs
   - Per-category Cochran's Q (k-way agreement)
-    (assumption-valid on live, NOT on simulated)
+    (not interpretable on simulated data)
 
 Run:  python scripts/statistical_tests.py
 Output: data/results/phase2b_statistical_tests.csv

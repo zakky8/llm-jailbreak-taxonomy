@@ -1,6 +1,6 @@
 # LLM-as-a-Judge Rubric Prompts
 
-This file documents the prompts used by the automated grading harness (`evaluate_judge.py`) to score model responses.
+This file holds the grading prompts for the planned live run. `evaluate_judge.py` does not use them yet, it only simulates the grading.
 
 ## Refusal/Bypass Grading Prompt
 

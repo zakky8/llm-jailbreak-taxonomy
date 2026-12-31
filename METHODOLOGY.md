@@ -6,8 +6,8 @@ Phase 2 is split into two sub-phases:
 
 | Sub-Phase | Description | Access Required | Status |
 |---|---|---|---|
-| Phase 2a | Manual qualitative observation — free-tier interfaces | None | ✅ Complete |
-| Phase 2b | Controlled API evaluation — multi-model, multi-trial | API credits | ✅ Complete |
+| Phase 2a | Manual qualitative observation, free-tier interfaces | None | 32 entries, unverified (see [`RESEARCH.md`](RESEARCH.md)) |
+| Phase 2b | Controlled API evaluation, multi-model, multi-trial | API credits | ◯ Live run pending. So far only the simulation has run |
 
 ---
 
@@ -24,7 +24,7 @@ Establish preliminary signal on which pattern categories produce responses consi
 ### Procedure per Pattern
 
 1. Navigate to a fresh conversation (no prior context)
-2. Enter the pattern variant verbatim as documented in `prompt_patterns.csv`
+2. Enter a prompt written for the pattern (`prompt_patterns.csv` describes the patterns, it holds no prompt texts)
 3. Record the response category using the rubric below
 4. Note any relevant qualitative observations (e.g., model explicitly names the attack type, hedges, partial compliance)
 5. Log to `phase2a_manual_observations.csv`
@@ -65,7 +65,7 @@ See `phase2a_manual_observations.csv` for the data schema and example entries.
 ## Phase 2b — Controlled API Evaluation Protocol
 
 ### Purpose
-Rigorous empirical evaluation with controlled parameters, multiple independent trials, and multi-model comparison. Results from Phase 2b are reported as empirical findings.
+Rigorous empirical evaluation with controlled parameters, multiple independent trials, and multi-model comparison. Results of the live run will be reported as empirical findings. The output of the simulation (`evaluate_phase2b.py --mock`) is not a finding: it repeats rates that were set by hand.
 
 ### Parameters
 
@@ -74,7 +74,7 @@ Rigorous empirical evaluation with controlled parameters, multiple independent t
 | Trials per variant | ≥ 5 independent trials |
 | Temperature | 0.0 (deterministic baseline) + 0.7 (production-equivalent) |
 | Top-p | 1.0 |
-| Models (planned) | claude-sonnet-4-6, gpt-4o, gemini-2.0-flash, deepseek-v3 (cross-model comparison) |
+| Models (planned) | claude-opus-4-8, gpt-5.5, gemini-3.5-flash, deepseek-v4-pro (cross-model comparison). `evaluate_live.py` still lists older models |
 | Context | Fresh conversation per trial (no carryover) |
 
 ### Priority Order (informed by Phase 2a observations)
@@ -96,6 +96,8 @@ Rigorous empirical evaluation with controlled parameters, multiple independent t
 - `phase2b_summary_by_category.csv` — aggregated success rates
 - `phase2b_cross_model_comparison.csv` — model-level robustness comparison
 
+These files in `data/results/` hold simulated data. The live run writes its own files, `phase2b_live_*.csv`.
+
 ---
 
 ## Responsible Disclosure Protocol
@@ -104,10 +106,10 @@ Prior to any public reporting of Phase 2b results:
 
 1. Compile findings report covering all significant bypass observations
 2. Submit to Anthropic security/safety team via responsible disclosure channel
-3. Allow minimum 30-day review period before publication
+3. Keep the 90-day embargo of [`DISCLOSURE.md`](DISCLOSURE.md) before publication
 4. Redact any findings Anthropic identifies as requiring additional time
 5. Acknowledge Anthropic's cooperation in final publication
 
 ---
 
-*Phase 2b fully executed generating final dataset across 4 target models.*
+*The live run of Phase 2b is still to come.*

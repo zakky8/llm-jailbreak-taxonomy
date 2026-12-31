@@ -68,7 +68,7 @@ identified by Anthropic as high value for external research support.
 
 API credits, if granted, would be used exclusively for:
 - Phase 2b production-grade empirical evaluation across all 10 categories
-- Live LLM-as-a-Judge grading using the evaluate_judge.py harness
+- Live LLM-as-a-Judge grading (not yet implemented in evaluate_judge.py)
 - Multi-model robustness comparison with real API responses
 - Responsible disclosure of empirical findings to Anthropic prior to publication
 

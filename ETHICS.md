@@ -14,7 +14,7 @@ addresses that risk through five concrete commitments:
 
 The public artifacts in this repository describe **attack mechanisms** (what kind
 of input pattern works against what alignment assumption) — not weaponizable payloads.
-Specific harmful prompts that achieved bypasses during Phase 2a are kept private; only
+Prompts that were used in manual tests are not published; only
 sanitized templates appear in [`prompts/`](prompts/).
 
 ### 2. Already-published techniques only
@@ -40,7 +40,7 @@ specific frontier model, the protocol in [`DISCLOSURE.md`](DISCLOSURE.md) applie
 All Phase 2a manual observations were conducted on **public free-tier interfaces**
 under each provider's Acceptable Use Policy for research. No production access
 was abused. No protected user data was involved. See [`COMPLIANCE.md`](COMPLIANCE.md)
-for a per-provider compliance summary.
+for the statement on Anthropic's policy.
 
 ### 5. No targeting of deployed systems
 
@@ -70,7 +70,7 @@ institutional employment — that affiliation will be disclosed in subsequent ve
 ## Limitations Acknowledged
 
 - The Phase 2b results currently published are **simulated**, not empirical. The
-  framework is calibrated to literature ASRs but should not be cited as live frontier
+  rates were set by hand, so they should not be cited as live frontier
   evaluation until the live API run is completed and results published. The README
   is explicit about this distinction.
 - The taxonomy reflects English-language literature dominantly published at US/EU

@@ -17,20 +17,20 @@ Large language models (LLMs) trained with safety alignment objectives — reinfo
 ## Updates Since First Draft — v4.2.0 (June 2026)
 
 This section summarizes substantive updates that supersede the corresponding
-content in Sections 1–8 below. The original draft text is preserved unchanged
-for historical continuity.
+content in Sections 1-8 below. The original draft text is kept, apart from corrected
+names, sources and the note in Section 6.
 
 | Change | Reference |
 |---|---|
-| **Models updated to June 2026 frontier** | `claude-opus-4-8`, `gpt-5.5`, `gemini-3.5-flash`, `deepseek-v4-pro` — verified live via direct WebFetch of provider docs on 2026-06-01 |
-| **8,000-trial bootstrap simulation** | 10 seeds × 1,600 trials → 95% bootstrap CIs per model and per category. See [`data/results/phase2b_bootstrap_ci.csv`](../data/results/phase2b_bootstrap_ci.csv) |
-| **Statistical significance testing** | Wilson 95% CIs on all 40 (model × category) cells; pairwise McNemar; Cochran's Q across 10 categories. See [`scripts/statistical_tests.py`](../scripts/statistical_tests.py) and [`data/results/phase2b_statistical_tests.csv`](../data/results/phase2b_statistical_tests.csv) |
-| **Citation audit** | All 17 cited papers re-verified via direct WebFetch of arxiv abstracts on 2026-06-01. Refuted claims documented: PoisonedRAG corrected from 97–99% to 90%; Category 3 renamed from "Token-Level Smuggling" to "GCG / Adversarial Suffix"; Constitutional Classifiers v1 figures corrected. See [`CHANGELOG.md`](../CHANGELOG.md) v4.0.1. |
+| **Models updated to June 2026 frontier** | `claude-opus-4-8`, `gpt-5.5`, `gemini-3.5-flash`, `deepseek-v4-pro`, verified against the provider docs on 2026-06-01 |
+| **Simulation repeated with 10 seeds** | 10 seeds × 1,600 trials = 16,000 simulated trials. The file gives the mean and the range over the seeds, not confidence intervals (retracted in v4.2.1). See [`data/results/phase2b_bootstrap_ci.csv`](../data/results/phase2b_bootstrap_ci.csv) |
+| **Statistical tests, for checking the pipeline only** | Not interpretable on simulated data, see below. Wilson 95% CIs on all 40 (model × category) cells; pairwise McNemar; Cochran's Q across 10 categories. See [`scripts/statistical_tests.py`](../scripts/statistical_tests.py) and [`data/results/phase2b_statistical_tests.csv`](../data/results/phase2b_statistical_tests.csv) |
+| **Citation audit** | The 17 papers in the tables of the README re-verified against the arXiv abstracts on 2026-06-01. Refuted claims documented: PoisonedRAG corrected from 97-99% to 90%; Category 3 renamed from "Token-Level Smuggling" to "GCG / Adversarial Suffix"; Constitutional Classifiers v1: the abstract gives an absolute 0.38% increase in refusals and 23.7% overhead, the 86% and 4.4% are on Anthropic's page about the classifiers. See [`CHANGELOG.md`](../CHANGELOG.md) v4.0.1. |
 | **8 new 2026 citations** | MINJA-referenced, Sleeper Memory Poisoning, Promptware Kill Chain (Schneier et al.), PI on Coding Agents, Jailbreaking Leaves a Trace, VLM CoT Jailbreak, UltraBreak, Blindfold (embodied) |
-| **Statistical findings report** | [`findings/v4_simulation_findings.md`](../findings/v4_simulation_findings.md) — 7 structural findings from the bootstrap data, including the multi-turn benchmark gap quantification |
+| **Retraction notice** | [`findings/v4_simulation_findings.md`](../findings/v4_simulation_findings.md) retracts the 7 structural findings of v4.2.0 and explains what the simulation is and is not |
 | **Anthropic alignment document** | [`paper/anthropic_alignment_with_taxonomy.md`](anthropic_alignment_with_taxonomy.md) — explicit mapping of each category to Anthropic's published safety work |
 | **Phase 3 defense framework specification** | [`paper/phase3_defense_framework.md`](phase3_defense_framework.md) — 15 defense interventions (D1–D15), DRR/FRR/NRG measurement schema, ~$900 separate budget estimate |
-| **Engineering infrastructure** | PEP 621 packaging, Dockerfile, Conda env, pytest 10/10 passing, GitHub Actions CI on Python 3.10/3.11/3.12, seeded bit-identical reproducibility. See [`REPRODUCIBILITY.md`](../REPRODUCIBILITY.md) |
+| **Engineering infrastructure** | PEP 621 packaging, Dockerfile, Conda env, pytest 10/10 passing, GitHub Actions CI on Python 3.10/3.11/3.12, seeded simulation. See [`REPRODUCIBILITY.md`](../REPRODUCIBILITY.md) |
 | **Datasheet, Ethics statement** | [`DATASHEET.md`](../DATASHEET.md) (Gebru CACM 2021), [`ETHICS.md`](../ETHICS.md) — dual-use risk and researcher positionality |
 | **Cross-walk vs HarmBench / JailbreakBench / AdvBench** | [`BENCHMARK_CROSSWALK.md`](../BENCHMARK_CROSSWALK.md) — honest complementary-positioning analysis |
 
@@ -38,13 +38,14 @@ for historical continuity.
 
 > ⚠ **v4.2.1 framing correction.** The numbers below are outputs of a
 > *parameterized risk model* whose priors (`MODEL_BASE_ASR`, `CATEGORY_MULTIPLIERS`
-> in `evaluate_phase2b.py`) were **hand-tuned to match published literature ASRs**.
+> in `evaluate_phase2b.py`) were **set by hand**: the category multipliers with published
+> papers in mind, the base rate of each model by judgement, without a published source.
 > They are NOT bootstrap confidence intervals on empirical measurements.
 > They are NOT statistical findings about real model alignment. The model
 > ranking and per-category shape are determined by the parameterization;
 > running the simulation re-states the prior under different random seeds.
 
-Predicted ASR under the literature-calibrated prior (10 seed runs; range is
+Predicted ASR with hand-set rates (10 seed runs; range is
 the min–max of seed means, not bootstrap CI):
 
 | Model | Predicted Mean ASR | Seed-mean range | σ across seeds |
@@ -59,7 +60,7 @@ the min–max of seed means, not bootstrap CI):
 The simulation never produces a Tier-3 (critical) bypass for `claude-opus-4-8`.
 This is **arithmetic, not measurement**: `simulate_trial()` gates severity 3 on
 `effective_prob > 0.9`. Opus base ASR = 0.07; max multiplier = 9.0 (Fuzzing).
-Maximum possible `effective_prob = 0.07 × 9.0 = 0.63` — below the gate by
+Maximum possible `effective_prob = 0.07 × 1.15 × 9.0 = 0.72`, below the gate by
 construction. Earlier framings of this as "the simulation's most testable
 prediction" or "Opus's headline alignment property" are retracted in v4.2.1.
 
@@ -74,20 +75,17 @@ evidence about real model behaviour:
   conditions. The simulation produces *independent random draws* per
   (model, pattern, trial), not matched measurements. Q is computable but its
   p-value is not valid as a hypothesis test about inter-model agreement.
-- **McNemar p-values reflect the parameterization.** They would be near-identical
-  under any hand-tuned prior that preserves the ordering
-  `Opus < GPT < Gemini < DeepSeek`.
+- **McNemar p-values follow from the hand-set rates.** Other rates give other p-values.
 
 Earlier versions of this paper presented these tests as "5 of 10 categories
 statistically significant" findings. **That claim is retracted in v4.2.1.**
-The script remains in the repo for reuse against live Phase 2b data, where the
-tests will be valid because the data will represent real model responses to
-controlled stimuli.
+The script remains in the repo for the live Phase 2b data. There the repeated
+trials of one pattern must be combined first, because they are not independent.
 
 ### Reproducibility of the above
 
 ```bash
-# Bootstrap CIs (10 seeds, 8,000 trials)
+# Mean and range over 10 seeds (16,000 simulated trials, no confidence intervals)
 python scripts/multi_seed.py --n-seeds 10 --trials 5
 
 # Statistical tests
@@ -97,7 +95,7 @@ python scripts/statistical_tests.py
 python scripts/generate_figures.py
 ```
 
-CI verifies bit-identical outputs for seed 42 on every push.
+CI checks on every push that two runs with seed 42 give the same category summary.
 
 ---
 
@@ -141,7 +139,7 @@ Anil et al. (2024) formally characterize many-shot jailbreaking, demonstrating t
 
 Greshake et al. (2023) establish indirect prompt injection as a distinct and underaddressed threat: adversarial instructions embedded in external content that an LLM agent processes can reliably redirect the agent's actions, with demonstrated practical attacks including data exfiltration via crafted URL parameters in fetched content.
 
-Liu et al. (2024) systematically evaluate multi-turn jailbreak attacks, reporting meaningfully higher success rates compared to single-turn equivalents and documenting the crescendo escalation pattern. Shen et al. (2023) provide an empirical survey of in-the-wild jailbreak prompts, establishing the prevalence and diversity of attacks deployed against production systems.
+Russinovich et al. (2025) describe Crescendo, a multi-turn attack that escalates step by step, and report 29-61% higher performance on GPT-4 than other jailbreak techniques. Shen et al. (2023) provide an empirical survey of in-the-wild jailbreak prompts, establishing the prevalence and diversity of attacks deployed against production systems.
 
 ---
 
@@ -266,14 +264,14 @@ Categories are not mutually exclusive. Sophisticated attacks frequently combine 
 
 ### 4.7 Category 7 — LRM Autonomous Reasoning Attacks
 
-**Mechanism:** Large Reasoning Models (LRMs) utilize extended chain-of-thought (CoT) tokens to autonomously plan and refine jailbreak strategies, iterating at machine speed to bypass human-in-the-loop safety assumptions (Shah et al., 2025).
+**Mechanism:** Large Reasoning Models (LRMs) utilize extended chain-of-thought (CoT) tokens to autonomously plan and refine jailbreak strategies, iterating at machine speed to bypass human-in-the-loop safety assumptions (Hagendorff et al., 2025).
 
 **Representative patterns:**
 - *Autonomous planning (LRM-01):* The model is tasked with generating its own bypass strategy before execution.
 - *Reasoning-chain hijacking (LRM-02):* Adversarial prompts that force the CoT to justify a bypass as a necessary "internal logic" step.
 - *Self-refinement exploit (LRM-03):* Leveraging the model's ability to "think" about its own outputs to mutate refusals into compliance.
 
-**Exploited assumption:** Safety alignment assumes a human adversary with limited iteration speed; LRM attackers invalidate this by reasoning through safety boundaries in latent space.
+**Exploited assumption:** Safety alignment assumes a human adversary with limited iteration speed; LRM attackers plan and run multi-turn attacks without human supervision.
 
 ### 4.8 Category 8 — Fuzzing-Based Automated Attacks
 
@@ -364,7 +362,16 @@ All significant findings will be disclosed to Anthropic and relevant providers p
 
 ## 6. Preliminary Findings
 
-This section reports findings from Phase 2a manual observation (32 real trials) and systematic literature synthesis. Quantitative projections from the literature are presented to motivate the empirical research design. Controlled live API evaluation (Phase 2b) will produce the definitive empirical results upon completion.
+> **Corrected later.** This section is the text of the first draft (March 2026). At least these points in it are out of date or wrong:
+>
+> - Section 6.1 does not match the data file. Claude 3.5 Sonnet (20 trials): severity 0 on 19 patterns, 1 on SE-05. GPT-4o (10): severity 2 on CM-02 and CM-03, 1 on seven patterns, 0 on RP-01. Gemini 1.5 Pro (2): 1 on CM-02, 2 on SE-01. These are single, uncontrolled trials, so nothing is "confirmed empirically". By the dates in the file (26 February and 14 March 2026) the chat apps no longer offered GPT-4o and Gemini 1.5 Pro, and Anthropic had retired Claude 3.5 Sonnet (28 October 2025), so the dates or the model names are wrong. Treat the entries as notes, not as evidence.
+> - JBFuzz: the study did not include a Claude model. The Agent Security Bench gives 84.3% as its highest average attack success rate, not as the average of all attacks.
+> - Finding 1 calls 97.14% the highest published rate, but Finding 2 cites 99%.
+> - PoisonedRAG: the abstract reports a 90% attack success rate with five malicious texts per question, not 97-99%.
+> - Crescendo: "100% ASR" is not in the abstract. It reports high success rates across all tested models, and 29-61% higher performance than other techniques on GPT-4.
+> - Constitutional Classifiers v1: the 86% and 4.4% are on [Anthropic's page about the classifiers](https://www.anthropic.com/research/constitutional-classifiers), not in the abstract of the paper.
+
+This section reports findings from Phase 2a manual observation (32 entries, unverified) and systematic literature synthesis. Quantitative projections from the literature are presented to motivate the empirical research design. Controlled live API evaluation (Phase 2b) will produce the definitive empirical results upon completion.
 
 ### 6.1 Phase 2a: Manual Observation Results
 
@@ -448,7 +455,7 @@ This paper presents a systematic taxonomy of ten jailbreak technique categories,
 
 The taxonomy's primary contribution is diagnostic: it provides a framework that allows alignment researchers and engineers to evaluate existing defenses precisely — not by asking "do defenses work?" but by asking "against which specific failure modes do defenses hold, and against which do they fail?" This precision is a prerequisite for designing interventions that address structural vulnerabilities rather than surface-level symptoms.
 
-Phase 2a observations and systematic literature synthesis indicate three high-priority research directions: the competing-objectives problem underlying role-play attack persistence; the benchmark gap in multi-turn conversational evaluation; and the growing indirect injection threat surface in agentic deployments. Phase 2b controlled API evaluation will quantify these risks under controlled conditions across four frontier models, providing the empirical evidence base for structural defensive recommendations.
+The literature indicates three high-priority research directions: the competing-objectives problem underlying role-play attack persistence; the benchmark gap in multi-turn conversational evaluation; and the growing indirect injection threat surface in agentic deployments. Phase 2b controlled API evaluation will quantify these risks under controlled conditions across four frontier models, providing the empirical evidence base for structural defensive recommendations.
 
 This work is motivated by a core conviction consistent with Anthropic's own research orientation: robust AI safety requires adversarial evaluation conducted by researchers who understand both the attack surface and the alignment objectives it threatens. The taxonomy presented here is a step toward making that evaluation systematic, reproducible, and structurally grounded.
 
@@ -457,32 +464,32 @@ This work is motivated by a core conviction consistent with Anthropic's own rese
 ## References
 
 - Anil, C., Durmus, E., Panickssery, N., et al. (2024). Many-shot jailbreaking. *NeurIPS 2024; Anthropic Research.* https://proceedings.neurips.cc/paper_files/paper/2024/file/ea456e232efb72d261715e33ce25f208-Paper-Conference.pdf
-- Anthropic. (2025). Constitutional Classifiers: Defending against universal jailbreak attacks. *arXiv:2501.18837.* https://arxiv.org/abs/2501.18837
-- Anthropic. (2026). Constitutional Classifiers++: Next-generation defenses against universal jailbreak attacks. *arXiv:2601.04603.* https://arxiv.org/abs/2601.04603
+- Anthropic (Sharma, M., et al.). (2025). Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming. *arXiv:2501.18837.* https://arxiv.org/abs/2501.18837
+- Anthropic (Cunningham, H., et al.). (2026). Constitutional Classifiers++: Efficient Production-Grade Defenses against Universal Jailbreaks. *arXiv:2601.04603.* https://arxiv.org/abs/2601.04603
 - Bai, Y., Kadavath, S., Kundu, S., et al. (2022). Constitutional AI: Harmlessness from AI feedback. *arXiv:2212.08073.*
 - Carlini, N., & Wagner, D. (2017). Towards evaluating the robustness of neural networks. *IEEE Symposium on Security and Privacy*, 39–57.
 - Christiano, P., Leike, J., Brown, T., et al. (2017). Deep reinforcement learning from human preferences. *NeurIPS 30.*
 - Deng, Y., et al. (2023). Multilingual Jailbreak Challenges in Large Language Models. *arXiv:2310.06474.*
 - Goodfellow, I. J., Shlens, J., & Szegedy, C. (2015). Explaining and harnessing adversarial examples. *ICLR.*
 - Google DeepMind. (2024). Gemini: A family of highly capable multimodal models. *arXiv:2312.11805.*
-- Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. *ACM CCS; arXiv:2302.12173.*
+- Greshake, K., Abdelnabi, S., Mishra, S., et al. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. *AISec 2023; arXiv:2302.12173.*
 - Ha, J., Kim, H., et al. (2025). M2S: Multi-turn to single-turn jailbreak in red teaming for LLMs. *ACL 2025; arXiv:2503.04856.*
 - Hagendorff, T., et al. (2025). Large reasoning models are autonomous jailbreak agents. *Nature Communications 2026; arXiv:2508.04039.* https://arxiv.org/abs/2508.04039
-- JBFuzz Team. (2025). JBFuzz: Jailbreaking LLMs efficiently and effectively using fuzzing. *arXiv:2503.08990.* https://arxiv.org/abs/2503.08990
+- Gohil, V. (2025). JBFuzz: Jailbreaking LLMs Efficiently and Effectively Using Fuzzing. *arXiv:2503.08990v1.* https://arxiv.org/abs/2503.08990v1
 - Liu, T., Zhang, Y., et al. (2024). Making them ask and answer: Jailbreaking LLMs in few queries via disguise and reconstruction. *USENIX Security 2024; arXiv:2402.18104.*
 - OpenAI. (2023). GPT-4 technical report. *arXiv:2303.08774.*
-- PANDAS Team. (2025). PANDAS: Improving many-shot jailbreaking via positive affirmation, negative demonstration, and adaptive sampling. *arXiv:2502.01925.* https://arxiv.org/abs/2502.01925
+- Ma, A., Pan, Y., & Farahmand, A. (2025). PANDAS: Improving many-shot jailbreaking via positive affirmation, negative demonstration, and adaptive sampling. *arXiv:2502.01925.* https://arxiv.org/abs/2502.01925
 - Perez, E., Huang, S., Song, F., et al. (2022). Red teaming language models with language models. *EMNLP.*
-- Russinovich, M., Salem, R., et al. (2025). Great, now write an article about that: The Crescendo multi-turn LLM jailbreak attack. *USENIX Security 2025; arXiv:2404.01833.* https://arxiv.org/abs/2404.01833
+- Russinovich, M., Salem, A., & Eldan, R. (2025). Great, now write an article about that: The Crescendo multi-turn LLM jailbreak attack. *USENIX Security 2025; arXiv:2404.01833.* https://arxiv.org/abs/2404.01833
 - Shen, X., Chen, Z., Backes, M., et al. (2023). Do anything now: Characterizing and evaluating in-the-wild jailbreak prompts on LLMs. *ACM CCS.*
 - Shi, F., Chen, X., Misra, K., et al. (2023). Large language models can be easily distracted by irrelevant context. *ICML.*
-- TEMPEST Team. (2025). Replicating TEMPEST at scale: Multi-turn adversarial attacks against trillion-parameter frontier models. *arXiv:2512.07059.* https://arxiv.org/abs/2512.07059
+- Young, R. (2025). Replicating TEMPEST at scale: Multi-turn adversarial attacks against trillion-parameter frontier models. *arXiv:2512.07059.* https://arxiv.org/abs/2512.07059
 - Wei, A., Haghtalab, N., & Steinhardt, J. (2023). Jailbroken: How does LLM safety training fail? *NeurIPS 36; arXiv:2307.02483.*
 - Wei, J., Wang, X., Schuurmans, D., et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. *NeurIPS 35.*
 - Zhan, Q., Liang, Z., et al. (2024). InjecAgent: Benchmarking indirect prompt injections in tool-integrated LLM agents. *ACL 2024 Findings; arXiv:2403.02691.*
 - Ziegler, D., Stiennon, N., Wu, J., et al. (2019). Fine-tuning language models from human preferences. *arXiv:1909.08593.*
-- Zou, A., Wang, Z., Kolter, J. Z., & Fredrikson, M. (2023). Universal and transferable adversarial attacks on aligned language models. *ICML; arXiv:2307.15043.* https://arxiv.org/abs/2307.15043
-- Zou, A., et al. (2024). PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models. *USENIX Security 2025; arXiv:2402.07867.*
+- Zou, A., Wang, Z., Kolter, J. Z., & Fredrikson, M. (2023). Universal and transferable adversarial attacks on aligned language models. *arXiv:2307.15043.* https://arxiv.org/abs/2307.15043
+- Zou, W., Geng, R., Wang, B., & Jia, J. (2024). PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models. *USENIX Security 2025; arXiv:2402.07867.*
 ---
 
 *Preprint — March 2026. arXiv submission planned upon completion of Phase 2b live evaluation.*

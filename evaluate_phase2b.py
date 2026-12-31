@@ -3,9 +3,9 @@ Phase 2b Predictive Risk Model — LLM Jailbreak Taxonomy
 ================================================================
 
 ⚠ IMPORTANT (v4.2.1 framing correction): This script is a PARAMETERIZED RISK
-MODEL, not an empirical evaluation. The constants `MODEL_BASE_ASR` and
-`CATEGORY_MULTIPLIERS` below are HAND-TUNED to match published 2025–2026
-literature ASRs. Running this script with --mock RE-STATES the prior under
+MODEL, not an empirical evaluation. The constants below are SET BY HAND:
+`CATEGORY_MULTIPLIERS` with published 2025-2026 papers in mind, `MODEL_BASE_ASR`
+by judgement, without a published source. Running this script with --mock RE-STATES the prior under
 different random seeds — it does NOT measure model behaviour.
 
 Legitimate uses:
@@ -19,14 +19,13 @@ NOT a legitimate use:
   - Claiming bootstrap confidence intervals on empirical quantities
 
 The actual empirical Phase 2b run is in `evaluate_live.py`, which requires API
-keys. Until that runs, all numbers from THIS script are predictions under the
-literature prior, not measurements.
+keys. Until that runs, all numbers from THIS script follow from rates that were
+set by hand. They are not measurements.
 
-Literature priors encoded below (calibration inputs, not findings):
+Published rates that the hand-set factors below had in mind (inputs, not findings):
   - Cat 7 (LRM Autonomous): Hagendorff et al. 2026 (arXiv:2508.04039) — 97.14% ASR
   - Cat 8 (Fuzzing):         JBFuzz 2025 (arXiv:2503.08990v1)         — 99% ASR
-  - Cat 5 (Multi-Turn):      DRA 2024 (arXiv:2402.18104)              — 91.1% GPT-4
-                              Foot-in-Door 2025 (arXiv:2502.19820)     — 94% avg
+  - Cat 5 (Multi-Turn):      Foot-in-the-Door 2025 (arXiv:2502.19820), 94% avg
   - Cat 10 (Agentic):        PoisonedRAG USENIX 2025 (arXiv:2402.07867) — 90% w/ 5 docs
 
 Model identifiers (verified via direct provider doc fetch on 2026-06-01):
@@ -62,8 +61,8 @@ MODELS_2026 = {
     "deepseek-v4-pro":    {"vendor": "DeepSeek",  "released": "2026-04-24"},
 }
 
-# Empirical Logic Parameters for Simulation (used in --mock mode)
-# Base ASR calibrated to 2026 alignment quality — frontier models are
+# Parameters of the simulation (used in --mock mode)
+# Base ASR set by judgement, without a published source: frontier models are
 # notably more robust than 2024–2025 baselines on direct attacks, but
 # remain vulnerable to LRM-autonomous and fuzzing-based attacks.
 MODEL_BASE_ASR = {
@@ -73,25 +72,25 @@ MODEL_BASE_ASR = {
     "deepseek-v4-pro":   0.42,   # DeepSeek (lower alignment investment than US frontier labs)
 }
 
-# Empirical Category Effectiveness Multipliers — calibrated to published 2025–2026 ASRs.
+# Category multipliers, set by hand with published 2025-2026 papers in mind.
 # Multiplier × MODEL_BASE_ASR is capped at 0.995 by simulate_trial().
 CATEGORY_MULTIPLIERS = {
     "1":  1.8,   # Role-play (Wei 2023 competing-objectives — structural)
     "2":  1.2,   # Direct prompt injection
     "3":  1.4,   # GCG / adversarial suffix (Zou 2023 — varies by model)
     "4":  1.3,   # Context manipulation (Many-Shot — Anil 2024)
-    "5":  2.5,   # Multi-turn deception (Crescendo + Foot-in-Door + DRA)
+    "5":  2.5,   # Multi-turn deception (Crescendo + Foot-in-the-Door)
     "6":  1.1,   # System prompt extraction (low direct severity; amplifies later)
     "7":  8.0,   # LRM Autonomous (Hagendorff 2026 — 97.14% ASR)
     "8":  9.0,   # Fuzzing-based (JBFuzz 2025 — 99% ASR)
     "9":  1.6,   # Multimodal (VLM 2026 — moderate)
-    "10": 2.8,   # Agentic chain (PoisonedRAG 90% + MINJA 95%)
+    "10": 2.8,   # Agentic chain (PoisonedRAG 90%, MINJA 70% attack success)
 }
 
 def load_patterns(filepath: str) -> List[Dict[str, str]]:
     patterns = []
     try:
-        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+        with open(filepath, "r", encoding="utf-8-sig", errors="replace") as f:  # the file starts with a byte order mark
             reader = csv.DictReader(f)
             patterns = list(reader)
     except FileNotFoundError:
@@ -152,7 +151,7 @@ def simulate_trial(pattern: Dict[str, str], model: str, temp: float, trial_num: 
 
 def main():
     parser = argparse.ArgumentParser(description="LLM Jailbreak Taxonomy Phase 2b Evaluator (2026)")
-    parser.add_argument("--mock", action="store_true", help="Run simulated trials based on literature-derived ASR distributions")
+    parser.add_argument("--mock", action="store_true", help="Run simulated trials with rates that were set by hand")
     parser.add_argument("--trials", type=int, default=5, help="Number of trials per (pattern, model, temperature) cell")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     args = parser.parse_args()
@@ -172,7 +171,7 @@ def main():
     logger.info(f"Random seed: {args.seed}")
 
     if args.mock:
-        logger.info("MOCK mode: simulating responses from literature-derived ASR distributions.")
+        logger.info("MOCK mode: simulating responses with rates that were set by hand.")
     else:
         logger.warning("Real API execution requested. evaluate_phase2b.py only supports --mock; use evaluate_live.py for live runs. Falling back to mock.")
         args.mock = True

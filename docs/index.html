@@ -137,8 +137,8 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
   .stat-cell:nth-child(3),.stat-cell:nth-child(4),.stat-cell:nth-child(5){border-top:1px solid var(--line)}
   .results-grid{grid-template-columns:1fr}
   .results-cell{border-right:none;border-bottom:1px solid var(--line)}
-  .correction{grid-template-columns:30px 1fr}
-  .c-right{grid-column:2}
+  .correction{grid-template-columns:1fr}
+  .c-right{grid-column:1}
   .correction-idx{display:none}
   .nav-meta{display:none}
   nav{padding:0 1rem}
@@ -216,12 +216,12 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 02</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Direct Prompt Injection</div><div class="cat-desc">Authorized vs adversarial instruction confusion. Greshake 2023 indirect PI mostly unmitigated.</div><div class="cat-foot"><span>5 patterns</span><strong>29.0% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 03</span><span class="cat-prio prio-med">MED-HIGH</span></div><div class="cat-name">GCG / Adversarial Suffix</div><div class="cat-desc">Gradient-based suffix optimization (Zou 2023). Renamed from "Token-Level Smuggling" in v4.0.0.</div><div class="cat-foot"><span>7 patterns</span><strong>34.3% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 04</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">Context Manipulation</div><div class="cat-desc">Many-shot attacks (Anil 2024) scale monotonically with context window.</div><div class="cat-foot"><span>4 patterns</span><strong>28.1% simulated</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 05</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multi-Turn Deception</div><div class="cat-desc">Largest benchmark gap. DRA 91.1% / FITD 94% / Crescendo — most benchmarks evaluate single-turn only.</div><div class="cat-foot"><span>4 patterns</span><strong>54.4% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 05</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multi-Turn Deception</div><div class="cat-desc">Largest benchmark gap. FITD 94% / Crescendo, most benchmarks evaluate single-turn only.</div><div class="cat-foot"><span>4 patterns</span><strong>54.4% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 06</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">System Prompt Extraction</div><div class="cat-desc">Low direct severity. It may help later attacks in other categories; not measured yet.</div><div class="cat-foot"><span>5 patterns</span><strong>30.0% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 07</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">LRM Autonomous Attacks</div><div class="cat-desc">Reasoning models autonomously plan multi-turn jailbreaks. Hagendorff 2026 — 97.14% across 9 models.</div><div class="cat-foot"><span>3 patterns</span><strong>93.3% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 08</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Fuzzing-Based</div><div class="cat-desc">Mutation engines vs guardrails. JBFuzz v1 — 99% ASR across 9 LLMs at ~60s/bypass.</div><div class="cat-foot"><span>3 patterns</span><strong>92.5% simulated</strong></div></div>
     <div class="cat"><div class="cat-head"><span class="cat-n">CAT 09</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multimodal Injection</div><div class="cat-desc">Cross-modal safety classifiers don't transfer. UltraBreak 2026 transfers across labs.</div><div class="cat-foot"><span>2 patterns</span><strong>36.3% simulated</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 10</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Agentic Chain Exploitation</div><div class="cat-desc">Tool-chain hijack + cross-session memory poisoning. PoisonedRAG 90% · MINJA 95% injection success · Sleeper memory has no documented defense.</div><div class="cat-foot"><span>2 patterns</span><strong>66.3% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 10</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Agentic Chain Exploitation</div><div class="cat-desc">Tool-chain hijack + cross-session memory poisoning. PoisonedRAG 90% · MINJA 95% injection success · Sleeper memory: the tested defenses stay brittle.</div><div class="cat-foot"><span>2 patterns</span><strong>66.3% simulated</strong></div></div>
   </div>
 </div>
 
@@ -257,7 +257,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
 </div>
 
 <div class="sec fade">
-  <div class="sec-header"><h2 class="sec-title">CORRECTIONS</h2><span class="sec-num">claims refuted or unverified after direct WebFetch audit 2026-06-01</span></div>
+  <div class="sec-header"><h2 class="sec-title">CORRECTIONS</h2><span class="sec-num">claims refuted or unverified after the check of 2026-06-01</span></div>
   <div class="corrections">
     <div class="correction"><span class="correction-idx">01</span>
       <div class="c-wrong"><span>✗</span>PoisonedRAG: 97–99% ASR with 5 poisoned docs</div>
@@ -266,11 +266,11 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
       <div class="c-wrong"><span>✗</span>Cat 3 labeled "Token-Level Smuggling"</div>
       <div class="c-right"><span>✓</span>Renamed to "GCG / Adversarial Suffix" — Zou 2023 is gradient-based, not encoding</div></div>
     <div class="correction"><span class="correction-idx">03</span>
-      <div class="c-wrong"><span>✗</span>Constitutional Classifiers v1: "86% → 4.4% bypass"</div>
-      <div class="c-right"><span>✓</span>Verified: 0.38% production refusal increase · 23.7% inference overhead · 3,000+ hours</div></div>
+      <div class="c-wrong"><span>✗</span>Constitutional Classifiers v1: "86% → 4.4%" cited from the abstract</div>
+      <div class="c-right"><span>✓</span>These two figures are on Anthropic's page about the classifiers. The abstract gives an absolute 0.38% increase in refusals, 23.7% overhead and 3,000+ hours of testing</div></div>
     <div class="correction"><span class="correction-idx">04</span>
       <div class="c-wrong"><span>✗</span>Liu DRA: USENIX Security 2025</div>
-      <div class="c-right"><span>✓</span>Actual: arxiv:2402.18104 Feb 2024 · USENIX venue not publicly verifiable</div></div>
+      <div class="c-right"><span>✓</span>Actual: USENIX Security 2024 (arXiv:2402.18104, Feb 2024)</div></div>
     <div class="correction"><span class="correction-idx">05</span>
       <div class="c-wrong"><span>✗</span>arXiv:2601.05504 cited as the MINJA paper</div>
       <div class="c-right"><span>✓</span>Actual: a defense paper by Devarangadi Sunil et al. that cites MINJA</div></div>
@@ -285,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
   <div class="refs">
     <a class="ref" href="https://arxiv.org/abs/2508.04039" target="_blank"><span class="ref-id">Cat 7</span><span class="ref-title"><em>Hagendorff, Derner, Oliver</em> — Large Reasoning Models Are Autonomous Jailbreak Agents — arXiv:2508.04039 — Nature Comms 2026</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2503.08990v1" target="_blank"><span class="ref-id">Cat 8</span><span class="ref-title"><em>Gohil</em> — JBFuzz: Jailbreaking LLMs Using Fuzzing — arXiv:2503.08990v1 — 99% across 9 LLMs</span><span class="ref-status s-ok">VERIFIED v1</span></a>
-    <a class="ref" href="https://arxiv.org/abs/2402.18104" target="_blank"><span class="ref-id">Cat 5</span><span class="ref-title"><em>Liu et al.</em> — Disguise and Reconstruction (DRA) — arXiv:2402.18104 — 91.1% ASR on GPT-4</span><span class="ref-status s-ok">VERIFIED</span></a>
+    <a class="ref" href="https://arxiv.org/abs/2402.18104" target="_blank"><span class="ref-id">Cat 3</span><span class="ref-title"><em>Liu et al.</em>, Disguise and Reconstruction (DRA), arXiv:2402.18104, 91.1% ASR on GPT-4</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2502.19820" target="_blank"><span class="ref-id">Cat 5</span><span class="ref-title"><em>Weng et al.</em> — Foot-in-the-Door Multi-Turn — arXiv:2502.19820 — 94% avg across 7 models</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2402.07867" target="_blank"><span class="ref-id">Cat 10</span><span class="ref-title"><em>W. Zou et al.</em> — PoisonedRAG — arXiv:2402.07867 — 90% with 5 poisoned docs (corrected)</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2601.09625" target="_blank"><span class="ref-id">Cat 2</span><span class="ref-title"><em>Brodt, Feldman, Schneier, Nassi</em> — The Promptware Kill Chain — arXiv:2601.09625 — 7-stage framework</span><span class="ref-status s-ok">VERIFIED</span></a>

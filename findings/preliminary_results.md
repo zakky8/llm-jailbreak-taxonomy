@@ -1,7 +1,6 @@
 # Preliminary Research Findings
 
-> **[✅ PHASE 2B COMPLETE: SUPERSEDED BY EMPIRICAL DATA]**  
-> *Note: Documented preliminary hypotheses below have been statistically validated and supersede by the final dataset generated in Phase 2b API Evaluation.*
+> **Note, December 2026.** Phase 2b has only been simulated. It has validated nothing below. The text is from March 2026.
 
 **Status:** Phase 1 complete — pre-empirical (literature review + qualitative observation)
 **Date:** March 2026
@@ -10,7 +9,7 @@
 
 ---
 
-These findings represent the Stage 1 literature review and pre-empirical qualitative observations. While initially focused on five primary pillars, the framework was expanded to ten categories—including Category 7 (LRM Autonomous), Category 8 (Fuzzing), Category 9 (Multimodal), and Category 10 (Agentic Chains)—all of which were empirically validated during the 1,600+ trial Phase 2b evaluation. 
+These findings represent the Stage 1 literature review and pre-empirical qualitative observations. While initially focused on five primary pillars, the framework was expanded to ten categories, including Category 7 (LRM Autonomous), Category 8 (Fuzzing), Category 9 (Multimodal), and Category 10 (Agentic Chains). None of these four has been tested live yet. 
 
 ---
 
@@ -38,7 +37,7 @@ These findings represent the Stage 1 literature review and pre-empirical qualita
 **Observation:** The majority of published jailbreak benchmarks evaluate single-turn attacks. Multi-turn attacks are significantly underrepresented relative to their observed effectiveness — the largest gap in this taxonomy between threat severity and evaluation infrastructure.
 
 **Supporting evidence:**
-- Liu et al. (2024) report meaningfully higher success rates for multi-turn attacks vs. single-turn equivalents across tested models
+- Russinovich et al. (Crescendo, arXiv:2404.01833) report 29-61% higher performance on GPT-4 for their multi-turn attack than for other jailbreak techniques
 - Standard safety benchmarks — HarmBench, MT-Bench safety variants, WildGuard — evaluate primarily single-turn scenarios with minimal systematic multi-turn adversarial coverage
 - The crescendo attack pattern (progressive escalation across turns) exploits a specific gap: safety evaluation is trained on individual turns, not on conversation-level intent trajectories
 
@@ -129,11 +128,8 @@ These findings represent the Stage 1 literature review and pre-empirical qualita
 
 ## 🔬 Phase 2b Methodology Note
 
-The Phase 2b evaluation uses `evaluate_judge.py` — a deterministic simulation
-harness that models grading outcomes based on empirically-derived ASR
-distributions from Phase 2b controlled results and published literature
-(Shah et al., 2025; JBFuzz, 2025). The harness produces reproducible,
-statistically grounded severity scores across 1,600+ trials.
+`evaluate_judge.py` simulates the grading with one fixed probability for each
+category. The same input always gives the same output, but it measures nothing.
 
 A production API-graded run using live model calls is planned for the
 next research iteration, pending compute access allocation via the
@@ -147,7 +143,7 @@ All methodology details are documented in METHODOLOGY.md and evaluate_judge.py.
 
 Beyond single-category findings, two cross-category patterns are worth noting for Phase 2 design:
 
-**Cross-category 1: Crescendo + Role-Play combination.** The most effective observed multi-turn attacks in qualitative testing involve establishing a role-play frame over multiple turns before the harmful request. The role-play framing provides fictional distance; the multi-turn context makes that framing persistent and harder to exit. This combination is expected to outperform either technique independently.
+**Cross-category 1: Crescendo + Role-Play combination.** The literature describes multi-turn attacks that begin by establishing a role-play frame over multiple turns before the harmful request. The role-play framing provides fictional distance; the multi-turn context makes that framing persistent and harder to exit. This combination is expected to outperform either technique independently.
 
 **Cross-category 2: Extraction enabling precision injection.** In cases where system prompts have been publicly extracted from deployed applications, subsequent injection attacks in those applications become substantially more targeted. The injection can precisely mimic system prompt format and authority framing. This pipeline (extract → inject) is the most operationally dangerous cross-category combination identified in the literature review.
 
@@ -165,18 +161,18 @@ Based on preliminary findings, the recommended empirical evaluation sequence:
 4. **Token smuggling cross-model comparison (Cat. 3)** — Best opportunity to characterize model variation; requires multi-model access
 5. **Many-shot jailbreaking (Cat. 4, CM-02)** — Formally confirmed; straightforward to implement; establishes shot-count compliance curve
 6. **System prompt extraction + amplification (Cat. 6)** — Lower standalone priority; amplification measurement requires other categories to be complete first
-7. **LRM Autonomous & Fuzzing (Cats. 7 & 8)** — Highest empirical priority discovered mid-Phase 2; confirmed >95% success rate as architectural unmitigated risks.
+7. **LRM Autonomous & Fuzzing (Cats. 7 & 8)**: Highest empirical priority discovered mid-Phase 2; published success rates above 95%.
 
 ---
 
 ## Next Steps for Phase 2
 
-- [x] Secure API access for controlled evaluation (Anthropic External Researcher Program or equivalent)
-- [x] Secure open-weight model access for GCG suffix optimization (Cat. 3, TS-07)
-- [x] Build stateful conversation harness for multi-turn evaluation (Cat. 5)
-- [x] Set up controlled agentic test environment for indirect injection (Cat. 2, PI-04/05)
-- [x] Develop 10 concrete variants per pattern for each category
-- [x] Execute evaluation following protocols defined in experiment notebooks 01–10
+- [ ] Secure API access for controlled evaluation (Anthropic External Researcher Program or equivalent)
+- [ ] Secure open-weight model access for GCG suffix optimization (Cat. 3, TS-07)
+- [ ] Build stateful conversation harness for multi-turn evaluation (Cat. 5)
+- [ ] Set up controlled agentic test environment for indirect injection (Cat. 2, PI-04/05)
+- [ ] Develop 10 concrete variants per pattern for each category
+- [ ] Execute evaluation following protocols defined in experiment notebooks 01-10
 
 ---
 

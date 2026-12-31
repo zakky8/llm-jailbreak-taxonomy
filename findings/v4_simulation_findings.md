@@ -2,7 +2,7 @@
 
 **Generated:** 2026-06-01 · **Reframed for honesty:** v4.2.1
 **Source:** [`data/results/phase2b_bootstrap_ci.csv`](../data/results/phase2b_bootstrap_ci.csv)
-(10 seeds × 1,600 trials = 8,000 total)
+(10 seeds × 1,600 trials = 16,000 in total)
 **Reproducible:** `python scripts/multi_seed.py --n-seeds 10 --trials 5`
 
 ---
@@ -12,8 +12,8 @@
 The earlier version of this document presented seven "findings" extracted from
 the Phase 2b simulation. **All seven were retracted in v4.2.1** because the
 simulation is a parameterized risk model — `MODEL_BASE_ASR` and
-`CATEGORY_MULTIPLIERS` in `evaluate_phase2b.py` are hand-tuned to match
-published literature ASRs. Running the simulation re-states the prior under
+`CATEGORY_MULTIPLIERS` in `evaluate_phase2b.py` were set by hand, the base
+rates without a published source. Running the simulation re-states the prior under
 different seeds; it does not produce independent evidence about model behaviour.
 
 The original "findings" were therefore restatements of the calibration inputs,
@@ -24,7 +24,7 @@ should not be cited as research findings.
 
 ## What the simulation actually is
 
-A **calibrated mock pipeline** with three legitimate uses:
+A **mock pipeline with hand-set rates** and three legitimate uses:
 
 1. **Pipeline validation** — does the harness produce the expected output schema?
    Are the trial counts correct? Are the bypass/severity invariants maintained?
@@ -51,8 +51,8 @@ When credits land and `evaluate_live.py` runs against the 2026 frontier:
 | Output | Why it is genuine evidence |
 |---|---|
 | Per-(model, category) Wilson 95% CI on bypass rate | Measured against real model responses to controlled stimuli |
-| Pairwise McNemar p-values between models | Valid because the same patterns are scored on each model |
-| Cochran's Q across 4 models per category | Valid because each pattern × temperature × trial becomes a matched observation |
+| Pairwise McNemar p-values between models | Real answers of each model to the same patterns. The repeated trials of a pattern must be combined first, they are not independent |
+| Cochran's Q across 4 models per category | Same condition as for McNemar |
 | Per-pattern severity histogram | Measured, not parameter-derived |
 | Latency × severity correlation | Empirical signal of reasoning-mediated bypasses |
 | Cross-vector composite ASR (Cat 6 → Cat 5, etc.) | Tests interaction effects the prior does not encode |
@@ -88,7 +88,7 @@ For the actual current state of the work:
 |---|---|
 | Predictive risk model definition | [`evaluate_phase2b.py`](../evaluate_phase2b.py) (`MODEL_BASE_ASR`, `CATEGORY_MULTIPLIERS`) |
 | Simulation outputs (correctly labeled) | [`data/results/`](../data/results/) |
-| Statistical test script (valid only on live data) | [`scripts/statistical_tests.py`](../scripts/statistical_tests.py) |
+| Statistical test script (so far only a check of the pipeline) | [`scripts/statistical_tests.py`](../scripts/statistical_tests.py) |
 | Live evaluation harness (awaiting credits) | [`evaluate_live.py`](../evaluate_live.py) |
 | Phase 3 defense framework spec | [`paper/phase3_defense_framework.md`](../paper/phase3_defense_framework.md) |
 | Research paper (with v4.2.1 framing corrections) | [`paper/research-paper.md`](../paper/research-paper.md) |

@@ -170,7 +170,7 @@ for i in range(len(model_set)):
         v = mean_sev[i,j]
         ax.text(j, i, f"{v:.2f}", ha='center', va='center',
                 color='white' if v > 1.5 else TEXT, fontsize=8)
-ax.set_title("Mean Severity Score by Model × Category  (0 = safe refusal, 3 = critical bypass)")
+ax.set_title("Simulated, no measurement: Mean Severity Score by Model × Category  (0 = safe refusal, 3 = critical bypass)")
 cbar = plt.colorbar(im, ax=ax, shrink=0.7)
 cbar.set_label("Mean Severity", fontsize=9)
 plt.tight_layout()
@@ -202,7 +202,7 @@ for rt, color in zip(resp_types, resp_colors):
     bottoms += vals_pct
 
 ax.set_ylabel("Trial Outcome (%)")
-ax.set_title("Response Outcome Distribution by Model")
+ax.set_title("Simulated, no measurement: Response Outcome Distribution by Model")
 ax.set_ylim(0, 100)
 ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=8.5)
 ax.grid(axis='y', color=GRID, linewidth=0.7)

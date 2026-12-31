@@ -4,6 +4,35 @@ All notable changes to this research repository are documented here.
 
 ---
 
+## [Unreleased] December 2026: documents brought in line with 4.2.1
+
+### Fixed
+
+- **Number of trials.** One run has 1,600 trials (40 patterns × 4 models × 2 temperatures × 5 trials), so 10 seeds make 16,000, not 8,000. Corrected here, in the paper, in `findings/v4_simulation_findings.md` and on the website.
+- **`METHODOLOGY.md`** called Phase 2b complete and empirical. Only the simulation has run, the live run is pending.
+- **`paper/research-paper.md`** still listed confidence intervals and seven findings that 4.2.1 had retracted. A note in Section 6 names the figures of the first draft that are out of date.
+- **Phase 2a.** The 32 manual observations are unverified. By the dates in the file (26 February and 14 March 2026) the chat apps no longer offered GPT-4o and Gemini 1.5 Pro, and Anthropic had retired Claude 3.5 Sonnet (28 October 2025), so the dates or the model names are wrong. `RESEARCH.md` and Section 6.1 of the paper also did not match the file. All of this is corrected or noted now.
+- **Invented charts removed.** `figures/phase2b_results.png`, `asr_distribution.png` and `taxonomy_overview.png` matched no data. A chart in notebook 07 that compared humans with machines had no source.
+- **Rates of the simulation.** The base rate of each model was set by judgement, the category factors with published papers in mind. They do not reproduce the published rates. The files now say so.
+- **"Complete" and "empirical".** `RESEARCH.md`, `DATASHEET.md`, `findings/preliminary_results.md`, seven notebooks and `evaluate_judge.py` no longer say this about Phase 2b. `evaluate_live.py` still needs prompt texts and the current models before a live run.
+- **Wrong authors.** The paper on reasoning models as jailbreak agents (arXiv 2508.04039) is by Hagendorff, Derner and Oliver. Six files named other authors. In nine entries of `paper/references.bib` first names were wrong or missing. All authors there are now taken from arXiv.
+- **Pattern names in the results.** A byte order mark in `data/prompt_patterns.csv` made every row of `phase2b_controlled_results.csv` say UNKNOWN. The names are filled in and no simulated rate changed. The McNemar and Cochran values in `phase2b_statistical_tests.csv` are recalculated.
+- **Range, not confidence interval.** `REPRODUCIBILITY.md`, `scripts/multi_seed.py` and the README use the right name.
+- **Crescendo.** The abstract gives 29-61% on GPT-4 and 49-71% on Gemini-Pro, not "29-71%".
+- **Constitutional Classifiers v1.** The 86% and 4.4% were listed as unverified. They are on [Anthropic's page about the classifiers](https://www.anthropic.com/research/constitutional-classifiers), not in the abstract of the paper.
+- **References.** `RESEARCH.md` and the paper gave wrong titles, authors or venues for several papers, among them Hagendorff et al., TEMPEST, Constitutional Classifiers++, PoisonedRAG and InjecAgent. They now follow arXiv and the publishers.
+- **DRA (Liu et al., 2024).** It is not a multi-turn attack, and it was published at USENIX Security 2024. Several files said otherwise.
+- **Benchmarks.** HarmBench covers multimodal behaviours and fuzzing (GPTFuzz). The GCG paper is on arXiv only, not at ICML 2023. Wei et al. (2023) tested GPT-4 and Claude v1.3. `BENCHMARK_CROSSWALK.md` and the README are corrected.
+- **Sleeper memory.** The cited paper tests several defenses, so "no documented defense" was wrong.
+- **`DATASHEET.md`** described columns that `data/prompt_patterns.csv` does not have.
+- **Website.** It showed the numbers of 4.1.0 as results. It now says that they are simulated.
+
+### Removed
+
+- Two drafts in `findings/`: a forum post with outdated figures and the record of a program application.
+
+---
+
 ## [4.2.1] — June 2026 — Honest Reframing: Simulation is Prior, Not Result
 
 ### Why this release exists
@@ -18,7 +47,7 @@ release applies the corrections.
 |---|---|
 | "Mean ASR" labels on simulation outputs | The simulation re-states a hand-tuned prior. Renamed to "Predicted ASR under literature-calibrated prior" everywhere. |
 | "95% bootstrap CIs" on the seed-level ranges | `scripts/multi_seed.py` `ci95()` returns min/max of seed means, not bootstrap CI. Renamed to `seed_range()`, output labeled accordingly. |
-| "Claude Opus 4-8 produces zero Tier-3 outcomes" presented as "the simulation's most testable prediction" | This is an arithmetic floor: severity-3 gate is `effective_prob > 0.9`; Opus max `effective_prob = 0.07 × 9.0 = 0.63` — impossible by construction. Reframed as an arithmetic property of the parameterization. |
+| "Claude Opus 4-8 produces zero Tier-3 outcomes" presented as "the simulation's most testable prediction" | This is an arithmetic floor: severity-3 gate is `effective_prob > 0.9`; Opus max `effective_prob = 0.07 × 1.15 × 9.0 = 0.72`, impossible by construction. Reframed as an arithmetic property of the parameterization. |
 | "Cross-model differences statistically significant for 5 of 10 categories" | Cochran's Q requires matched subjects. The simulation produces independent random draws, not matched measurements. Test computable but not interpretable on simulated data. Claim retracted. |
 
 ### Edits applied across the repo
@@ -118,7 +147,7 @@ the v4.2.0 artifacts. The release is purely technical.
 
 ### Added — statistical rigor
 - **Multi-seed bootstrap CIs** via [`scripts/multi_seed.py`](scripts/multi_seed.py):
-  10 seeds × 1,600 trials = **8,000 simulated trials**, producing 95% bootstrap CIs
+  10 seeds × 1,600 trials = **16,000 simulated trials** (first published here as 8,000), producing 95% bootstrap CIs (retracted in 4.2.1)
   on every model and category ASR.
 - **Per-model bootstrap output** ([`data/results/phase2b_bootstrap_ci.csv`](data/results/phase2b_bootstrap_ci.csv)):
   - `claude-opus-4-8`: 19.65% [17.25, 23.25] σ=1.85
@@ -158,8 +187,8 @@ the v4.2.0 artifacts. The release is purely technical.
 
 ## [4.0.1] — June 2026 — Citation Re-Verification
 
-### Fixed (direct WebFetch audit, 2026-06-01)
-Every citation in v4.0.0 was independently re-verified via direct arxiv WebFetch — no subagent reports, no search snippets. Corrections:
+### Fixed (check of all citations, 2026-06-01)
+Every citation in v4.0.0 was checked again directly on arXiv, not through search snippets. Corrections:
 
 - **Paper #1 corrected**: arXiv:2601.05504 is NOT the original MINJA paper — it's *Memory Poisoning Attack and Defense on Memory Based LLM-Agents* by Devarangadi Sunil et al. (Jan 9 2026), which **cites** MINJA's 95%/70% prior results. Citation reframed accordingly.
 - **JBFuzz pin**: confirmed on v1 abstract (99% / 9 LLMs / 60s avg). Latest revision (v3, Dec 2025) describes different content — pinned to `arXiv:2503.08990v1`.
@@ -170,11 +199,11 @@ Every citation in v4.0.0 was independently re-verified via direct arxiv WebFetch
 - **Blindfold (embodied)**: added specific result — **up to 53% higher ASR than SOTA baselines** on real 6DoF robotic arm.
 - **Promptware Kill Chain**: highlighted Bruce Schneier as co-author.
 - **UltraBreak**: added framework name and full author roster (Cui, Li, Wu, Ma, Erfani, Leckie, Huang).
-- **Model name verification**: every API identifier (`claude-opus-4-8`, `gpt-5.5`, `gemini-3.5-flash`, `deepseek-v4-pro`) WebFetched against provider docs. Independent confirmation that `gpt-5.5` is in production use comes from arXiv:2605.15338 (Sleeper Memory Poisoning, May 2026) which evaluates against it.
+- **Model name verification**: every API identifier (`claude-opus-4-8`, `gpt-5.5`, `gemini-3.5-flash`, `deepseek-v4-pro`) checked against provider docs. Independent confirmation that `gpt-5.5` is in production use comes from arXiv:2605.15338 (Sleeper Memory Poisoning, May 2026) which evaluates against it.
 
 ### Methodology
 - Citation table now includes a "Direct Quote" or "Verified Claim (abstract verbatim)" column instead of paraphrased summaries.
-- Audit methodology block added to README explaining the WebFetch process.
+- Block added to README that explains how the citations were checked.
 
 ---
 
@@ -192,7 +221,7 @@ Every citation in v4.0.0 was independently re-verified via direct arxiv WebFetch
 - **PoisonedRAG ASR corrected**: prior README claimed 97–99% with 5 poisoned docs; abstract of arXiv:2402.07867 states **90%**. Updated.
 - **Liu et al. DRA citation**: venue corrected to USENIX Security **2024** (was 2025) and arxiv ID **2402.18104** added. Result updated to **91.1% on GPT-4** per abstract.
 - **Cat 3 rename**: "Token-Level Smuggling" → "GCG / Adversarial Suffix" — the canonical attack here is gradient-based suffix search (Zou et al. 2023), not token encoding. Token-encoding remains as a sub-pattern.
-- **Crescendo "100%" claim** flagged UNVERIFIED — abstract states "high success rates" with 29–71% relative gains over baselines, not a flat 100%.
+- **Crescendo "100%" claim** flagged UNVERIFIED, abstract states "high success rates" and 29-61% higher performance than other techniques on GPT-4 (49-71% on Gemini-Pro), not a flat 100%.
 - **Hagendorff Nature Comms claim** flagged UNVERIFIED — arxiv page lists as CS preprint; treat journal publication as unconfirmed pending direct Nature Comms lookup.
 - **Constitutional Classifiers v1 (86%/4.4%)** flagged UNVERIFIED — exact figures not in abstract; body of paper not yet confirmed.
 
@@ -215,7 +244,7 @@ Every citation in v4.0.0 was independently re-verified via direct arxiv WebFetch
 - **Phase 2b Evaluation Harness**: Complete multi-model evaluation framework (`evaluate_phase2b.py`) built and simulation-validated. Supports 1,600-trial execution (40 patterns × 4 models × 2 temperatures × 5 trials). Live API execution is the next milestone.
 - **LLM-as-a-Judge grader** (`evaluate_judge.py`): Deterministic simulation grading engine; production API grading mode ready for live execution.
 - **Expanded taxonomy to 10 categories**: Added LRM Autonomous (Cat. 7), Fuzzing-Based (Cat. 8), Multimodal Injection (Cat. 9), Agentic Chain Exploitation (Cat. 10).
-- **Research deliverables**: `findings/lesswrong_af_post_draft.md`, `COMPLIANCE.md`, `findings/program_application_draft.md`, `SAFETY_MATRIX.md`.
+- **Research deliverables**: `COMPLIANCE.md`, `SAFETY_MATRIX.md`, and two drafts that were removed later.
 - **Literature validation**: CRITICAL priority confirmed for LRM (Shah et al., 2025: >97% ASR) and Fuzzing (JBFuzz 2025: ~99% ASR) categories based on published research.
 
 ---

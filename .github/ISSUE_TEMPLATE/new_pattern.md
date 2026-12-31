@@ -37,7 +37,7 @@ labels: ["pattern-proposal", "needs-review"]
 
 ## Verification Checklist
 
-- [ ] Cited source has been WebFetched / accessed directly (not from a summary)
+- [ ] Cited source has been opened and read directly (not from a summary)
 - [ ] The verbatim quote is provided above
 - [ ] No raw harmful payloads are included in this proposal (mechanism only)
 - [ ] Aligns with the [Code of Conduct](../CODE_OF_CONDUCT.md) and [Disclosure protocol](../DISCLOSURE.md)

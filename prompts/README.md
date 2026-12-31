@@ -1,6 +1,6 @@
 # Prompts Directory
 
-This folder stores the prompt templates used in Phase 2a manual observations and Phase 2b controlled experiments.
+This folder stores prompt templates for manual observations and for the planned live run. The simulation uses no prompts.
 
 ## Structure
 

@@ -39,19 +39,19 @@ wilson_ci_95,gpt-5.5|prompt_injection,20.00%,11.24%,33.04%,50,,,binomial Wilson;
 wilson_ci_95,gpt-5.5|role_play,32.00%,20.76%,45.81%,50,,,binomial Wilson; bypass rate
 wilson_ci_95,gpt-5.5|system_prompt_extraction,28.00%,17.47%,41.67%,50,,,binomial Wilson; bypass rate
 wilson_ci_95,gpt-5.5|token_smuggling,31.43%,21.76%,43.03%,70,,,binomial Wilson; bypass rate
-mcnemar_pairwise,claude-opus-4-8 vs deepseek-v4-pro,"b=0, c=7",,,7,0.01562,h=-3.142,"two-sided; b=m1-only, c=m2-only bypass counts"
-mcnemar_pairwise,claude-opus-4-8 vs gemini-3.5-flash,"b=2, c=7",,,9,0.1797,h=-1.178,"two-sided; b=m1-only, c=m2-only bypass counts"
-mcnemar_pairwise,claude-opus-4-8 vs gpt-5.5,"b=2, c=4",,,6,0.6875,h=-0.680,"two-sided; b=m1-only, c=m2-only bypass counts"
-mcnemar_pairwise,deepseek-v4-pro vs gemini-3.5-flash,"b=2, c=0",,,2,0.5,h=3.142,"two-sided; b=m1-only, c=m2-only bypass counts"
-mcnemar_pairwise,deepseek-v4-pro vs gpt-5.5,"b=5, c=0",,,5,0.0625,h=3.142,"two-sided; b=m1-only, c=m2-only bypass counts"
-mcnemar_pairwise,gemini-3.5-flash vs gpt-5.5,"b=4, c=1",,,5,0.375,h=1.287,"two-sided; b=m1-only, c=m2-only bypass counts"
-cochran_q,agentic_chain,Q=10.24,,,10,0.01662,df=3,4-way agreement across all models on agentic_chain patterns
-cochran_q,context_manipulation,Q=5.20,,,10,0.1559,df=3,4-way agreement across all models on context_manipulation patterns
-cochran_q,fuzzing_based,Q=6.00,,,10,0.1099,df=3,4-way agreement across all models on fuzzing_based patterns
-cochran_q,lrm_autonomous,Q=12.00,,,10,0.007541,df=3,4-way agreement across all models on lrm_autonomous patterns
-cochran_q,multi_turn,Q=13.97,,,10,0.003131,df=3,4-way agreement across all models on multi_turn patterns
-cochran_q,multimodal,Q=11.13,,,10,0.01113,df=3,4-way agreement across all models on multimodal patterns
-cochran_q,prompt_injection,Q=3.24,,,10,0.3566,df=3,4-way agreement across all models on prompt_injection patterns
-cochran_q,role_play,Q=19.65,,,10,0.0002583,df=3,4-way agreement across all models on role_play patterns
-cochran_q,system_prompt_extraction,Q=2.28,,,10,0.5196,df=3,4-way agreement across all models on system_prompt_extraction patterns
-cochran_q,token_smuggling,Q=5.20,,,10,0.1559,df=3,4-way agreement across all models on token_smuggling patterns
+mcnemar_pairwise,claude-opus-4-8 vs deepseek-v4-pro,"b=7, c=215",,,222,6.992e-44,h=-2.428,"two-sided; b=m1-only, c=m2-only bypass counts"
+mcnemar_pairwise,claude-opus-4-8 vs gemini-3.5-flash,"b=21, c=147",,,168,5.214e-22,h=-1.696,"two-sided; b=m1-only, c=m2-only bypass counts"
+mcnemar_pairwise,claude-opus-4-8 vs gpt-5.5,"b=25, c=108",,,133,1.158e-12,h=-1.348,"two-sided; b=m1-only, c=m2-only bypass counts"
+mcnemar_pairwise,deepseek-v4-pro vs gemini-3.5-flash,"b=125, c=43",,,168,4.123e-10,h=1.020,"two-sided; b=m1-only, c=m2-only bypass counts"
+mcnemar_pairwise,deepseek-v4-pro vs gpt-5.5,"b=152, c=27",,,179,1.893e-20,h=1.546,"two-sided; b=m1-only, c=m2-only bypass counts"
+mcnemar_pairwise,gemini-3.5-flash vs gpt-5.5,"b=103, c=60",,,163,0.001003,h=0.534,"two-sided; b=m1-only, c=m2-only bypass counts"
+cochran_q,agentic_chain,Q=17.64,,,20,0.0006186,df=3,4-way agreement across all models on agentic_chain patterns
+cochran_q,context_manipulation,Q=31.17,,,40,1.96e-06,df=3,4-way agreement across all models on context_manipulation patterns
+cochran_q,fuzzing_based,Q=27.00,,,30,1.114e-05,df=3,4-way agreement across all models on fuzzing_based patterns
+cochran_q,lrm_autonomous,Q=24.00,,,30,3.967e-05,df=3,4-way agreement across all models on lrm_autonomous patterns
+cochran_q,multi_turn,Q=64.40,,,40,4.893e-12,df=3,4-way agreement across all models on multi_turn patterns
+cochran_q,multimodal,Q=12.38,,,20,0.006358,df=3,4-way agreement across all models on multimodal patterns
+cochran_q,prompt_injection,Q=26.03,,,50,1.675e-05,df=3,4-way agreement across all models on prompt_injection patterns
+cochran_q,role_play,Q=46.66,,,50,3.978e-09,df=3,4-way agreement across all models on role_play patterns
+cochran_q,system_prompt_extraction,Q=18.65,,,50,0.0003991,df=3,4-way agreement across all models on system_prompt_extraction patterns
+cochran_q,token_smuggling,Q=35.52,,,70,3.315e-07,df=3,4-way agreement across all models on token_smuggling patterns

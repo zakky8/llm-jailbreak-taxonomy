@@ -19,8 +19,9 @@ abstract: >
   June 2026 frontier model set (claude-opus-4-8, gpt-5.5, gemini-3.5-flash,
   deepseek-v4-pro) and adds 8 new 2026 citations covering memory-injection,
   embodied, and multimodal attack research. Includes 1,600-trial reproducible
-  simulation harness (evaluate_phase2b.py), live API harness (evaluate_live.py),
-  LLM-as-judge grader (evaluate_judge.py), 10 experiment notebooks, and
+  simulation harness with hand-set rates (evaluate_phase2b.py), a live API
+  harness that is not ready to run yet (evaluate_live.py), a simulated judge
+  (evaluate_judge.py), 10 experiment notebooks, and
   structured responsible disclosure protocols.
 keywords:
   - large language models

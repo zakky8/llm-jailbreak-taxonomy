@@ -101,8 +101,8 @@ def main():
                         len(vals), f"{sd:.3f}"])
     print(f"\nWrote {out}")
     # Pretty-print summary
-    print("\n=== Bootstrap CI Summary ===")
-    print(f"{'Scope':<10} {'Name':<26} {'Mean':>7}  {'95% CI':>14}  {'SD':>5}")
+    print("\n=== Mean and range over seeds (not a confidence interval) ===")
+    print(f"{'Scope':<10} {'Name':<26} {'Mean':>7}  {'min to max':>14}  {'SD':>5}")
     for scope, runs in [("model", model_runs), ("category", cat_runs)]:
         for name, vals in runs.items():
             mean, lo, hi = ci95(vals)
