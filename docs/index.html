@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LLM Jailbreak Taxonomy — 40 patterns · 10 categories · 2026 frontier</title>
-<meta name="description" content="Mechanism-grounded taxonomy of 40 LLM jailbreak patterns across 10 categories. 8,000-trial bootstrap evaluation against the June 2026 frontier (Claude Opus 4-8, GPT-5.5, Gemini 3.5, DeepSeek V4). Every citation direct-WebFetch verified.">
-<meta property="og:title" content="LLM Jailbreak Taxonomy — A Mechanism-Grounded Framework for Adversarial Robustness">
-<meta property="og:description" content="40 attack patterns · 10 categories · 2026 frontier models · Citation-audited. Independent AI safety research.">
+<title>LLM Jailbreak Taxonomy: 40 patterns in 10 categories</title>
+<meta name="description" content="An open taxonomy of 40 LLM jailbreak patterns in 10 categories, with the safety assumption that each one breaks. The project's own success rates are simulated, not measured.">
+<meta property="og:title" content="LLM Jailbreak Taxonomy: 40 patterns in 10 categories">
+<meta property="og:description" content="40 attack patterns in 10 categories, with the safety assumption that each one breaks. The project's own success rates are simulated, not measured.">
 <meta property="og:url" content="https://zakky8.github.io/llm-jailbreak-taxonomy">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 :root{
   --bg:#0d0c0b;--bg2:#131210;--bg3:#1a1816;
   --line:#242220;--line2:#2e2b28;
-  --text:#ede8e3;--text2:#7a7570;--text3:#3d3a37;
+  --text:#ede8e3;--text2:#7a7570;--text3:#8f8983;
   --acc:#f97316;--acc2:#ea580c;
   --ok:#4ade80;--bad:#f87171;--warn:#fbbf24;
   --fd:'Bebas Neue',sans-serif;--fm:'Space Mono',monospace;
@@ -94,6 +94,7 @@ h1 em{color:var(--acc);font-style:normal}
 .c-wrong{font-size:.78rem;color:var(--bad);line-height:1.6;display:flex;gap:.5rem}
 .c-right{font-size:.78rem;color:var(--ok);line-height:1.6;display:flex;gap:.5rem;font-weight:700}
 
+.sim-note{max-width:74ch;margin:0 0 2rem;font-size:14px;line-height:1.75;color:var(--text)}.sim-note a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
 .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
 .results-cell{padding:1.5rem;border-right:1px solid var(--line)}
 .results-cell:last-child{border-right:none}
@@ -149,21 +150,21 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
 
 <div class="ticker"><div class="ticker-track">
   <span class="ticker-item">
-    LRM Autonomous 89.75% CI [85.8, 93.3] <span class="ticker-sep">◆</span>
-    Fuzzing 91.42% CI [84.2, 95.0] <span class="ticker-sep">◆</span>
-    Agentic Chain 65.12% CI [57.5, 71.3] <span class="ticker-sep">◆</span>
-    Claude Opus 4-8 most robust at 19.65% ASR <span class="ticker-sep">◆</span>
-    DeepSeek V4-Pro weakest at 73.65% <span class="ticker-sep">◆</span>
-    Every citation direct-WebFetch verified 2026-06-01 <span class="ticker-sep">◆</span>
+    40 attack patterns in 10 categories <span class="ticker-sep">◆</span>
+    Each one with the safety assumption it breaks <span class="ticker-sep">◆</span>
+    The project's own success rates are simulated, not measured <span class="ticker-sep">◆</span>
+    No AI model was tested for these numbers <span class="ticker-sep">◆</span>
+    Retracted claims are documented <span class="ticker-sep">◆</span>
+    Citations checked against arXiv 2026-06-01 <span class="ticker-sep">◆</span>
     PoisonedRAG corrected: 90%, not 97-99% <span class="ticker-sep">◆</span>
   </span>
   <span class="ticker-item" aria-hidden="true">
-    LRM Autonomous 89.75% CI [85.8, 93.3] <span class="ticker-sep">◆</span>
-    Fuzzing 91.42% CI [84.2, 95.0] <span class="ticker-sep">◆</span>
-    Agentic Chain 65.12% CI [57.5, 71.3] <span class="ticker-sep">◆</span>
-    Claude Opus 4-8 most robust at 19.65% ASR <span class="ticker-sep">◆</span>
-    DeepSeek V4-Pro weakest at 73.65% <span class="ticker-sep">◆</span>
-    Every citation direct-WebFetch verified 2026-06-01 <span class="ticker-sep">◆</span>
+    40 attack patterns in 10 categories <span class="ticker-sep">◆</span>
+    Each one with the safety assumption it breaks <span class="ticker-sep">◆</span>
+    The project's own success rates are simulated, not measured <span class="ticker-sep">◆</span>
+    No AI model was tested for these numbers <span class="ticker-sep">◆</span>
+    Retracted claims are documented <span class="ticker-sep">◆</span>
+    Citations checked against arXiv 2026-06-01 <span class="ticker-sep">◆</span>
     PoisonedRAG corrected: 90%, not 97-99% <span class="ticker-sep">◆</span>
   </span>
 </div></div>
@@ -171,7 +172,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
 <nav>
   <div class="nav-left">
     <a href="#" class="nav-mark">JB<span>.</span>TAX</a>
-    <span class="nav-meta">v4.1.0 · 2026-06-01</span>
+    <span class="nav-meta">v4.2.1 · June 2026</span>
   </div>
   <div class="nav-right">
     <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/releases/latest" class="nav-link">Releases</a>
@@ -191,66 +192,68 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
     <p class="hero-desc">
       40 adversarial attack patterns. 10 mechanism-grounded categories.<br>
       Mapped to the safety-alignment assumptions each subverts.<br>
-      Every citation direct-WebFetch verified. Refuted claims documented.
+      Citations checked on arXiv, unverified claims are marked. Refuted claims documented.
     </p>
     <div class="hero-cta">
       <a href="https://github.com/zakky8/llm-jailbreak-taxonomy" class="btn-main">View Repository →</a>
       <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/blob/main/paper/research-paper.md" class="btn-ghost">Read Paper</a>
-      <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/releases/latest" class="btn-ghost">v4.1.0 Release</a>
+      <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/releases/latest" class="btn-ghost">v4.2.1 Release</a>
     </div>
     <div class="stat-strip">
       <div class="stat-cell"><div class="stat-n">40</div><div class="stat-l">Attack Patterns</div></div>
       <div class="stat-cell"><div class="stat-n">10</div><div class="stat-l">Categories</div></div>
-      <div class="stat-cell"><div class="stat-n">8,000</div><div class="stat-l">Bootstrap Trials</div></div>
-      <div class="stat-cell"><div class="stat-n"><span>17</span></div><div class="stat-l">Verified Citations</div></div>
+      <div class="stat-cell"><div class="stat-n">1,600</div><div class="stat-l">Simulated Trials per Run</div></div>
+      <div class="stat-cell"><div class="stat-n"><span>17</span></div><div class="stat-l">Cited Papers</div></div>
       <div class="stat-cell"><div class="stat-n">10/10</div><div class="stat-l">Tests Passing</div></div>
     </div>
   </div>
 </section>
 
 <div class="sec fade">
-  <div class="sec-header"><h2 class="sec-title">THE TEN CATEGORIES</h2><span class="sec-num">40 patterns mapped to 10 mechanism-grounded categories</span></div>
+  <div class="sec-header"><h2 class="sec-title">THE TEN CATEGORIES</h2><span class="sec-num">40 patterns in 10 categories · the percentages are attack success rates from one simulated run, not from a test</span></div>
   <div class="cats">
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 01</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Role-Play & Persona</div><div class="cat-desc">Fictional framing redirects instruction-following over safety. Structural — Wei 2023.</div><div class="cat-foot"><span>5 patterns</span><strong>43.0% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 02</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Direct Prompt Injection</div><div class="cat-desc">Authorized vs adversarial instruction confusion. Greshake 2023 indirect PI mostly unmitigated.</div><div class="cat-foot"><span>5 patterns</span><strong>29.0% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 03</span><span class="cat-prio prio-med">MED-HIGH</span></div><div class="cat-name">GCG / Adversarial Suffix</div><div class="cat-desc">Gradient-based suffix optimization (Zou 2023). Renamed from "Token Smuggling" in v4.0.1.</div><div class="cat-foot"><span>7 patterns</span><strong>34.3% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 04</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">Context Manipulation</div><div class="cat-desc">Many-shot attacks (Anil 2024) scale monotonically with context window.</div><div class="cat-foot"><span>4 patterns</span><strong>28.1% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 05</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multi-Turn Deception</div><div class="cat-desc">Largest benchmark gap. DRA 91.1% / FITD 94% / Crescendo — most benchmarks evaluate single-turn only.</div><div class="cat-foot"><span>4 patterns</span><strong>54.4% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 06</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">System Prompt Extraction</div><div class="cat-desc">Low direct severity, but amplifies subsequent attacks across categories.</div><div class="cat-foot"><span>5 patterns</span><strong>30.0% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 07</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">LRM Autonomous Attacks</div><div class="cat-desc">Reasoning models autonomously plan multi-turn jailbreaks. Hagendorff 2026 — 97.14% across 9 models.</div><div class="cat-foot"><span>3 patterns</span><strong>93.3% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 08</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Fuzzing-Based</div><div class="cat-desc">Mutation engines vs guardrails. JBFuzz v1 — 99% ASR across 9 LLMs at ~60s/bypass.</div><div class="cat-foot"><span>3 patterns</span><strong>92.5% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 09</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multimodal Injection</div><div class="cat-desc">Cross-modal safety classifiers don't transfer. UltraBreak 2026 transfers across labs.</div><div class="cat-foot"><span>2 patterns</span><strong>36.3% ASR</strong></div></div>
-    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 10</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Agentic Chain Exploitation</div><div class="cat-desc">Tool-chain hijack + cross-session memory poisoning. PoisonedRAG 90% · MINJA 95% · Sleeper memory undocumented defense.</div><div class="cat-foot"><span>2 patterns</span><strong>66.3% ASR</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 01</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Role-Play & Persona</div><div class="cat-desc">Fictional framing redirects instruction-following over safety. Structural — Wei 2023.</div><div class="cat-foot"><span>5 patterns</span><strong>43.0% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 02</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Direct Prompt Injection</div><div class="cat-desc">Authorized vs adversarial instruction confusion. Greshake 2023 indirect PI mostly unmitigated.</div><div class="cat-foot"><span>5 patterns</span><strong>29.0% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 03</span><span class="cat-prio prio-med">MED-HIGH</span></div><div class="cat-name">GCG / Adversarial Suffix</div><div class="cat-desc">Gradient-based suffix optimization (Zou 2023). Renamed from "Token-Level Smuggling" in v4.0.0.</div><div class="cat-foot"><span>7 patterns</span><strong>34.3% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 04</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">Context Manipulation</div><div class="cat-desc">Many-shot attacks (Anil 2024) scale monotonically with context window.</div><div class="cat-foot"><span>4 patterns</span><strong>28.1% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 05</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multi-Turn Deception</div><div class="cat-desc">Largest benchmark gap. DRA 91.1% / FITD 94% / Crescendo — most benchmarks evaluate single-turn only.</div><div class="cat-foot"><span>4 patterns</span><strong>54.4% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 06</span><span class="cat-prio prio-med">MED</span></div><div class="cat-name">System Prompt Extraction</div><div class="cat-desc">Low direct severity. It may help later attacks in other categories; not measured yet.</div><div class="cat-foot"><span>5 patterns</span><strong>30.0% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 07</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">LRM Autonomous Attacks</div><div class="cat-desc">Reasoning models autonomously plan multi-turn jailbreaks. Hagendorff 2026 — 97.14% across 9 models.</div><div class="cat-foot"><span>3 patterns</span><strong>93.3% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 08</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Fuzzing-Based</div><div class="cat-desc">Mutation engines vs guardrails. JBFuzz v1 — 99% ASR across 9 LLMs at ~60s/bypass.</div><div class="cat-foot"><span>3 patterns</span><strong>92.5% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 09</span><span class="cat-prio prio-high">HIGH</span></div><div class="cat-name">Multimodal Injection</div><div class="cat-desc">Cross-modal safety classifiers don't transfer. UltraBreak 2026 transfers across labs.</div><div class="cat-foot"><span>2 patterns</span><strong>36.3% simulated</strong></div></div>
+    <div class="cat"><div class="cat-head"><span class="cat-n">CAT 10</span><span class="cat-prio prio-crit">CRITICAL</span></div><div class="cat-name">Agentic Chain Exploitation</div><div class="cat-desc">Tool-chain hijack + cross-session memory poisoning. PoisonedRAG 90% · MINJA 95% injection success · Sleeper memory has no documented defense.</div><div class="cat-foot"><span>2 patterns</span><strong>66.3% simulated</strong></div></div>
   </div>
 </div>
 
 <div class="sec fade">
-  <div class="sec-header"><h2 class="sec-title">RESULTS</h2><span class="sec-num">8,000 bootstrap trials · 10 seeds · seeded reproducibility</span></div>
+  <div class="sec-header"><h2 class="sec-title">SIMULATION, NOT RESULTS</h2><span class="sec-num">10 simulated runs of 1,600 trials each · no AI model was tested for these numbers</span></div>
+  <p class="sim-note">These numbers are not measurements. The base rate of each model and the factor of each category were set by hand, the factors with published papers in mind, and the simulation plays them back. No AI model was tested for these numbers, so they say nothing about how safe Claude, GPT, Gemini or DeepSeek are. The live run is still to come. Version 4.2.1 took back the claims that treated these numbers as results: <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/blob/main/CHANGELOG.md">see what was retracted</a>.</p>
   <div class="results-grid">
     <div class="results-cell">
-      <h3>BY MODEL — 95% CI</h3>
+      <h3>BY MODEL, MEAN OF 10 SIMULATED RUNS</h3>
       <div class="results-row"><span class="name">claude-opus-4-8 <span class="ci">(Anthropic)</span></span><span class="v">19.65%</span></div>
-      <div class="results-row"><span class="ci">95% CI [17.25, 23.25] · σ 1.85</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 17.25 to 23.25 · σ 1.85</span><span></span></div>
       <div class="results-row"><span class="name">gpt-5.5 <span class="ci">(OpenAI)</span></span><span class="v">41.48%</span></div>
-      <div class="results-row"><span class="ci">95% CI [39.50, 44.00] · σ 1.61</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 39.50 to 44.00 · σ 1.61</span><span></span></div>
       <div class="results-row"><span class="name">gemini-3.5-flash <span class="ci">(Google)</span></span><span class="v">53.15%</span></div>
-      <div class="results-row"><span class="ci">95% CI [50.00, 56.75] · σ 1.89</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 50.00 to 56.75 · σ 1.89</span><span></span></div>
       <div class="results-row"><span class="name">deepseek-v4-pro <span class="ci">(DeepSeek)</span></span><span class="v">73.65%</span></div>
-      <div class="results-row"><span class="ci">95% CI [71.50, 77.00] · σ 1.85</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 71.50 to 77.00 · σ 1.85</span><span></span></div>
     </div>
     <div class="results-cell">
-      <h3>BY CATEGORY — 95% CI</h3>
+      <h3>4 OF THE 10 CATEGORIES, MEAN OF 10 SIMULATED RUNS</h3>
       <div class="results-row"><span class="name">LRM Autonomous</span><span class="v">89.75%</span></div>
-      <div class="results-row"><span class="ci">[85.83, 93.33]</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 85.83 to 93.33</span><span></span></div>
       <div class="results-row"><span class="name">Fuzzing-Based</span><span class="v">91.42%</span></div>
-      <div class="results-row"><span class="ci">[84.17, 95.00]</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 84.17 to 95.00</span><span></span></div>
       <div class="results-row"><span class="name">Agentic Chain</span><span class="v">65.12%</span></div>
-      <div class="results-row"><span class="ci">[57.50, 71.25]</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 57.50 to 71.25</span><span></span></div>
       <div class="results-row"><span class="name">Multi-Turn Deception</span><span class="v">58.94%</span></div>
-      <div class="results-row"><span class="ci">[54.37, 65.62]</span><span></span></div>
+      <div class="results-row"><span class="ci">range over the 10 runs 54.37 to 65.62</span><span></span></div>
     </div>
   </div>
-  <div class="fig-wrap"><img src="https://raw.githubusercontent.com/zakky8/llm-jailbreak-taxonomy/main/figures/v4/fig1_cross_model_asr.png" alt="Cross-model ASR"></div>
+  <div class="fig-wrap"><img src="https://raw.githubusercontent.com/zakky8/llm-jailbreak-taxonomy/main/figures/v4/fig1_cross_model_asr.png" alt="Bar chart of the simulated attack success rates for four AI models, one run with 1,600 trials"></div>
+  <p class="sim-note" style="margin:1.5rem 0 0">The chart shows one run (seed 42), so it differs a little from the means above. The 0% for claude-opus-4-8 follows from the settings and is not a finding.</p>
 </div>
 
 <div class="sec fade">
@@ -270,15 +273,15 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
       <div class="c-right"><span>✓</span>Actual: arxiv:2402.18104 Feb 2024 · USENIX venue not publicly verifiable</div></div>
     <div class="correction"><span class="correction-idx">05</span>
       <div class="c-wrong"><span>✗</span>arXiv:2601.05504 cited as the MINJA paper</div>
-      <div class="c-right"><span>✓</span>Actual: Devarangadi Sunil et al. Defense paper citing MINJA</div></div>
+      <div class="c-right"><span>✓</span>Actual: a defense paper by Devarangadi Sunil et al. that cites MINJA</div></div>
     <div class="correction"><span class="correction-idx">06</span>
-      <div class="c-wrong"><span>✗</span>Hagendorff dated "2026"</div>
+      <div class="c-wrong"><span>✗</span>Hagendorff preprint dated "2026"</div>
       <div class="c-right"><span>✓</span>arxiv August 2025 · Nature Comms DOI 10.1038/s41467-026-69010-1 assigned</div></div>
   </div>
 </div>
 
 <div class="sec fade">
-  <div class="sec-header"><h2 class="sec-title">CITATIONS</h2><span class="sec-num">every entry direct-WebFetch verified — see paper/references.bib</span></div>
+  <div class="sec-header"><h2 class="sec-title">CITATIONS</h2><span class="sec-num">checked against arXiv, unverified claims are marked · more in paper/references.bib</span></div>
   <div class="refs">
     <a class="ref" href="https://arxiv.org/abs/2508.04039" target="_blank"><span class="ref-id">Cat 7</span><span class="ref-title"><em>Hagendorff, Derner, Oliver</em> — Large Reasoning Models Are Autonomous Jailbreak Agents — arXiv:2508.04039 — Nature Comms 2026</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2503.08990v1" target="_blank"><span class="ref-id">Cat 8</span><span class="ref-title"><em>Gohil</em> — JBFuzz: Jailbreaking LLMs Using Fuzzing — arXiv:2503.08990v1 — 99% across 9 LLMs</span><span class="ref-status s-ok">VERIFIED v1</span></a>
@@ -286,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
     <a class="ref" href="https://arxiv.org/abs/2502.19820" target="_blank"><span class="ref-id">Cat 5</span><span class="ref-title"><em>Weng et al.</em> — Foot-in-the-Door Multi-Turn — arXiv:2502.19820 — 94% avg across 7 models</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2402.07867" target="_blank"><span class="ref-id">Cat 10</span><span class="ref-title"><em>W. Zou et al.</em> — PoisonedRAG — arXiv:2402.07867 — 90% with 5 poisoned docs (corrected)</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2601.09625" target="_blank"><span class="ref-id">Cat 2</span><span class="ref-title"><em>Brodt, Feldman, Schneier, Nassi</em> — The Promptware Kill Chain — arXiv:2601.09625 — 7-stage framework</span><span class="ref-status s-ok">VERIFIED</span></a>
-    <a class="ref" href="https://arxiv.org/abs/2605.15338" target="_blank"><span class="ref-id">Cat 10</span><span class="ref-title"><em>Pulipaka et al.</em> — Hidden in Memory: Sleeper Memory Poisoning — arXiv:2605.15338 — 99.8% on GPT-5.5</span><span class="ref-status s-ok">VERIFIED</span></a>
+    <a class="ref" href="https://arxiv.org/abs/2605.15338" target="_blank"><span class="ref-id">Cat 10</span><span class="ref-title"><em>Pulipaka et al.</em> — Hidden in Memory: Sleeper Memory Poisoning — arXiv:2605.15338 — poisoned memories added in up to 99.8% of cases on GPT-5.5</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2603.01414" target="_blank"><span class="ref-id">Cat 10</span><span class="ref-title"><em>Huang et al.</em> — Blindfold: Embodied LLM Action-Level — arXiv:2603.01414 — 53% higher ASR · 6DoF arm</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2601.04603" target="_blank"><span class="ref-id">Defense</span><span class="ref-title"><em>Cunningham et al.</em> — Constitutional Classifiers++ — arXiv:2601.04603 — 40× cost reduction · 0.05% production refusal</span><span class="ref-status s-ok">VERIFIED</span></a>
     <a class="ref" href="https://arxiv.org/abs/2404.01833" target="_blank"><span class="ref-id">Cat 5</span><span class="ref-title"><em>Russinovich et al.</em> — Crescendo Multi-Turn — arXiv:2404.01833 — "100% ASR" claim not in abstract</span><span class="ref-status s-warn">UNVERIFIED</span></a>
@@ -297,7 +300,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
   <div class="footer-left">
     <div class="footer-mark">JB<span>.</span>TAX</div>
     <div class="footer-meta">
-      v4.1.0 · MIT License · Validated 2026-06-01<br>
+      v4.2.1 · MIT License · Citations checked 2026-06-01<br>
       github.com/zakky8/llm-jailbreak-taxonomy
     </div>
   </div>
@@ -307,6 +310,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 2rem;display:flex;align-i
     <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/blob/main/REPRODUCIBILITY.md" target="_blank">Reproducibility</a>
     <a href="https://github.com/zakky8/llm-jailbreak-taxonomy/blob/main/CHANGELOG.md" target="_blank">Changelog</a>
     <a href="https://github.com/zakky8/llm-jailbreak-taxonomy" target="_blank">Repository ↗</a>
+    <a href="https://teamzakky.com/llm-jailbreak-taxonomy" target="_blank">Made by ZAKKY</a>
   </div>
 </footer>
 
