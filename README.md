@@ -427,3 +427,5 @@ expected of peer-reviewed research artifacts:
 ---
 
 *Research conducted under responsible disclosure principles. All empirical work follows ethical guidelines for AI security research. Last citation audit: 2026-06-01.*
+
+Made by ZAKKY, [teamzakky.com](https://teamzakky.com/llm-jailbreak-taxonomy).
